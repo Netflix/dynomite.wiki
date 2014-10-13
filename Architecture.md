@@ -1,7 +1,6 @@
 The architecture of dynomite. 
 
-
-# Architecture  
+## Architecture Overview 
 ## Topology (cluster)   
 * Routing  
 * Sharding  
