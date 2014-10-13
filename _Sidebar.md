@@ -1,2 +1,2 @@
 [Home](Home)  
-(Architecture)
+[Architecture](Architecture)
