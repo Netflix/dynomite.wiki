@@ -1,3 +1,3 @@
 [Home](Home)  
-[Architecture](Architecture)
+[Architecture](Architecture)  
 [Getting Started](Getting+Started)  
