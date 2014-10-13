@@ -3,4 +3,5 @@
 * [Getting Started](Getting+Started)  
 * [Performance](Performance)  
 * [Use Cases](Use+Cases)  
+  * [Data Modeling](Use+Cases#data-modeling) 
 * [FAQ](FAQ)   
