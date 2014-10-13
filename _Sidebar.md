@@ -1,3 +1,5 @@
 [Home](Home)  
 [Architecture](Architecture)  
 [Getting Started](Getting+Started)  
+[Performance](Performance)  
+[Use Cases](Use+Cases)  
