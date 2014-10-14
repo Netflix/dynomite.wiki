@@ -1,6 +1,6 @@
 Welcome to the Dynomite wiki!
 
-
+[[images/dynomite-overview.png]]
 
 Dynomite is a generic dynamo implementation that can be used with many different key-value pair storage engines. Dynomite supports multi-datacenter replication and is designed for high availability.  
 
