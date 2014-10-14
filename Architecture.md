@@ -9,6 +9,6 @@ The architecture of dynomite.
 * Rack
 
 ## Node  
-* Dymomite  
+* Dynomite  
 * Redid/Memcache/other  
 * Florida (sidecard apps)     
