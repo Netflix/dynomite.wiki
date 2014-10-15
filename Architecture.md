@@ -9,7 +9,6 @@ We achieve the protocol mimicking for redis and memcache by using an open-source
 * Routing  
 * Sharding  
 * Replication  
- 
 * DC  
 * Rack
 
