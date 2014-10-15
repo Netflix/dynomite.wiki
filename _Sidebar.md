@@ -1,5 +1,4 @@
 * [Home](Home)  
-* [[Overview]]
 * [Architecture](Architecture) 
   * [[Replication]] 
   * [Performance](Performance) 
