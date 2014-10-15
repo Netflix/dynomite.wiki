@@ -6,6 +6,8 @@
   * [[Replication]] 
   * [Performance](Performance) 
   * [[Repair]] 
+  * [[Topology]]
+  * [[Nodes]]
 * [Use Cases](Use+Cases)  
   * [Data Modeling](Use+Cases#data-modeling) 
 * [FAQ](FAQ)   
