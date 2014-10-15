@@ -5,11 +5,3 @@ Dynomite is a generic dynamo implementation that can be used with many different
 [[images/dynomite-overview.png]]  
 
 The ultimate goal with Dynomite is to be able to implement high availability and cross-datacenter replication on storage engines that do not inherently provide that functionality. The implementation is efficient, not complex (few moving parts), and highly performant.
-
-- Overview  
-- Getting Started  
-  - Setup and Installation  
-- Architecture  
-- Performance
-- Use Cases
-  - Data modeling
