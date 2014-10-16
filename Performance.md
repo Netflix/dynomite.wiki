@@ -4,8 +4,9 @@ In this initial test, we measure the time replication for a key/value pair to be
 We expect this latency to remain more or less constant as we add code path optimization as well as enhancements in the replication strategy itself (optimizations will improve speed, features will potentially add latency).  
    
 Result:   
-    For 5 iterations of this experiment, the average duration for replications is around 85ms.
-    (note that the duration numbers are measured at the client layers so the real numbers should be smaller).  
+> For 5 iterations of this experiment, the average duration for replications is around 85ms.
+> (note that the duration numbers are measured at the client layers so the real numbers should be smaller).  
+  
 ##Consistency 
 In this initial test, we measured the date consistency for writes to become available on all range-owning replicas (of the milestone 1 codebase) by writing 1000 key/value pairs to Dynomite in one region, then reading the other region for the same keys. From this we can derive the accuracy of the consistency.   
 
