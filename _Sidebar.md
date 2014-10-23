@@ -2,10 +2,10 @@
 * [Architecture](Architecture) 
   * [[Replication]] 
   * [Performance](Performance) 
+  * [[Consistency]]
   * [[Repair]] 
   * [[Topology]]
   * [[Nodes]]
-  * [[Consistency]]
 * [Getting Started](Getting+Started)
   * [Setup and Installation](Getting+Started#setup-and-installation)  
 * [Use Cases](Use+Cases)  
