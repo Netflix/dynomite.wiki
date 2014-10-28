@@ -1,4 +1,3 @@
-##Consistency 
 Consistency in Dynomite is a top priority. 
 
 In our initial tests, we measured the date consistency for writes to become available on all range-owning replicas (of the milestone 1 codebase) by writing 1000 key/value pairs to Dynomite in one region, then reading the other region for the same keys. 
