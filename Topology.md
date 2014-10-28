@@ -1,4 +1,8 @@
 ## Topology (cluster)   
+
+[[images/dynomite-overview.png]]  
+
+
 * Routing  
 * Sharding  
 * Replication  
