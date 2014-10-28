@@ -1,14 +1,15 @@
-* [Home](Home)  
-* [Architecture](Architecture) 
+* [[Home]]  
+* [[Architecture]]
   * [[Topology]]  
   * [[Replication]] 
   * [[Consistency]]
-  * [Performance](Performance) 
-  * [[Repair]]
+  * [[Performance]]
+
   * [[Nodes]]
 * [Getting Started](Getting+Started)
   * [Setup and Installation](Getting+Started#setup-and-installation) 
   * [[Configuration]]
   * [[Administration]] 
+    * [[Repair]]
 * [Use Cases](Use+Cases)  
-* [FAQ](FAQ)   
+* [[FAQ]]   
