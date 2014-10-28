@@ -10,5 +10,6 @@
   * [[Configuration]]
   * [[Administration]] 
     * [[Repair]]
+    * [[Tuning]]
 * [Use Cases](Use+Cases)  
 * [[FAQ]]   
