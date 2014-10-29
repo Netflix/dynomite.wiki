@@ -22,16 +22,34 @@ Details
 * Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
 * Payload size was chosen to be 1K 
 
-#### Stage 1.  6 node cluster
+#### Stage 1 -   6 node cluster
 We setup a Dynomite cluster of 6 nodes (i.e 2 per zone). 
 We observed throughput of about 80k per second across the client fleet:
-[[/images/linear_scale/linear_scale_12_rps.png|align=center|width=640]]
+[[/images/linear_scale/linear_scale_6_rps.png|align=center]]
 
 while keeping the avg latency under a ms:
-[[/images/linear_scale/linear_scale_12_p50.png|align=center|width=100%]]
+[[/images/linear_scale/linear_scale_6_p50.png|align=center]]
 
 and 99 percentile latency in the single digit ms range (~ 4ms):
+[[/images/linear_scale/linear_scale_6_p99.png|align=center]] 
+
+#### Stage 2 -   12 node cluster
+We then doubled the size of the Dynomite cluster from 6 nodes to 12 nodes. 
+We also simultaneously doubled our client fleet to add more load on the cluster. 
+
+As expected client fleet throughput went up by 100%
+[[/images/linear_scale/linear_scale_12_rps.png|align=center]]
+
+while still keeping avg and 99 percentile latencies in check
+[[/images/linear_scale/linear_scale_12_p50.png|align=center]]
 [[/images/linear_scale/linear_scale_12_p99.png|align=center]] 
+
+#### Stage 3 -   24 node cluster
+We then went for one more double for the server and client fleet and throughput went up by 100% once again,
+while latencies remained the same. 
+[[/images/linear_scale/linear_scale_24_rps.png|align=center]]
+[[/images/linear_scale/linear_scale_24_p50.png|align=center]]
+[[/images/linear_scale/linear_scale_24_p99.png|align=center]] 
 
 
 
