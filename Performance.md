@@ -29,9 +29,9 @@ We observed throughput of about 80k per second across the client fleet:
 
 , while keeping the 99 percentile latency in the single digit ms range (~ 4ms)
 
-|  |  |  | 
-| :------------- | :---------------------------------------- | :------------- |
-|  | [[/images/linear_scale/linear_scale_12_p50.png|align=center|width=100%]] | [[/images/linear_scale/linear_scale_12_p99.png|align=center]] | 
+|   |    | 
+| :---------------------------------------- | :------------- |
+| [[/images/linear_scale/linear_scale_12_p50.png|align=center|width=100%]] | [[/images/linear_scale/linear_scale_12_p99.png|align=center]] | 
 
 
 
