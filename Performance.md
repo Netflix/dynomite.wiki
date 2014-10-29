@@ -11,21 +11,23 @@ Result:
 
 ## Linear Scale Test
 
-One of our top priorities at Netflix is to be able to scale a data store linearly with traffic. 
+One of our top priorities at Netflix is to be able to scale a data store linearly with growing traffic demands. 
 We have a symmetric deployment model at Netflix where Dynomite is deployed in every aws zone and sized equally, as in same number of nodes in every zone. We want the capability to simultaneously scale dynomite in every zone linearly as traffic grows in that region. 
 
 We conducted a simple load test to prove this ability of Dynomite. 
 Details
-1. We chose server instances as r3.xlarge. These instances are well suited for Dynomite workloads - i.e good balance between memory and network
-2. We chose a replication factor of 3. We did this by deploying Dynomite in 3 zones in us-east-1 and each zone had the same no of servers and hence the same no of tokens. 
-3. We chose client fleet as m2.2xls which is also typical for an application here at Netflix. 
-4. We chose a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
-5. Payload size was chosen to be 1K 
+* Server instance type was r3.xlarge. These instances are well suited for Dynomite workloads - i.e good balance between memory and network
+* Replication factor was set to 3. We did this by deploying Dynomite in 3 zones in us-east-1 and each zone had the same no of servers and hence the same no of tokens. 
+* Client fleet used instance type as m2.2xls which is also typical for an application here at Netflix. 
+* Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
+* Payload size was chosen to be 1K 
 
 #### Stage 1.  6 node cluster
 We setup a Dynomite cluster of 6 nodes (i.e 2 per zone). 
 We observed throughput of about 80k per second across the client fleet, while keeping the 99 percentile latency in the single digit ms range (~ 4ms)
-[[/images/linear_scale/linear_scale_12_rps.png|align=center]]
+[[/images/linear_scale/linear_scale_12_rps.png|align=left]]
+[[/images/linear_scale/linear_scale_12_p50.png|align=center]]
+[[/images/linear_scale/linear_scale_12_p99.png|align=right]]
 
 
 
