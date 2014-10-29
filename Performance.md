@@ -24,11 +24,14 @@ Details
 
 #### Stage 1.  6 node cluster
 We setup a Dynomite cluster of 6 nodes (i.e 2 per zone). 
-We observed throughput of about 80k per second across the client fleet, while keeping the 99 percentile latency in the single digit ms range (~ 4ms)
+We observed throughput of about 80k per second across the client fleet:
+[[/images/linear_scale/linear_scale_12_rps.png|align=center|width=640]]
+
+, while keeping the 99 percentile latency in the single digit ms range (~ 4ms)
 
 |  |  |  | 
 | :------------- | :---------------------------------------- | :------------- |
-| [[/images/linear_scale/linear_scale_12_rps.png|align=center|width=640]] | [[/images/linear_scale/linear_scale_12_p50.png|align=center]] | [[/images/linear_scale/linear_scale_12_p99.png|align=center]] | 
+|  | [[/images/linear_scale/linear_scale_12_p50.png|align=center|width=100%]] | [[/images/linear_scale/linear_scale_12_p99.png|align=center]] | 
 
 
 
