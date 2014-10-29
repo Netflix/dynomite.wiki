@@ -28,7 +28,7 @@ We observed throughput of about 80k per second across the client fleet, while ke
 
 | RPS  | Latency (avg) | Latency 99 Percentile | 
 | :------------- | :---------------------------------------- | :------------- |
-| foo | bar | blah | 
+| [[/images/linear_scale/linear_scale_12_rps.png|align=left]] | bar | blah | 
 
 [[/images/linear_scale/linear_scale_12_rps.png|align=left]]
 [[/images/linear_scale/linear_scale_12_p50.png|align=center]]
