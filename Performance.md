@@ -21,6 +21,7 @@ Details
 * Client fleet used instance type as m2.2xls which is also typical for an application here at Netflix. 
 * Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
 * Payload size was chosen to be 1K 
+* We maintained an 80% - 20% ratio between reads and writes which is also typical of many use cases here at Netflix.
 
 #### Stage 1 -   6 node cluster
 We setup a Dynomite cluster of 6 nodes (i.e 2 per zone). 
