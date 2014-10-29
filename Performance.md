@@ -28,7 +28,7 @@ We observed throughput of about 80k per second across the client fleet, while ke
 
 |  |  |  | 
 | :------------- | :---------------------------------------- | :------------- |
-| [[/images/linear_scale/linear_scale_12_rps.png|align=center]] | [[/images/linear_scale/linear_scale_12_p50.png|align=center]] | [[/images/linear_scale/linear_scale_12_p99.png|align=center]] | 
+| [[/images/linear_scale/linear_scale_12_rps.png|align=center|width=640]] | [[/images/linear_scale/linear_scale_12_p50.png|align=center]] | [[/images/linear_scale/linear_scale_12_p99.png|align=center]] | 
 
 
 
