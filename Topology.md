@@ -6,4 +6,4 @@ Each Dynomite node (e.g., a1 or b1 or c1)  has a Dynomite process co-located wit
 
 A datastore can be either a volatile datastore such as Memcached or Redis, or persistent datastore such as Mysql, BerkeleyDb or LevelDb.  Our current open sourced Dynomite offering supports Redis and Memcached.
 
-<img src="/Netflix/dynomite/wiki/images/topology2.png" width="300px" />
+<img src="/Netflix/dynomite/wiki/images/topology2.png" width="200px" />
