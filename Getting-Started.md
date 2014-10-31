@@ -11,20 +11,20 @@ Please follow our README.md to compile and build Dynomite from source. Note that
     dynomite.yml
 
         dyn_o_mite:
-        listen: 127.0.0.1:9102
-        env: network
-        datacenter: localdc
-        rack: localrack
-        dyn_listen: 127.0.0.1:9101
-        tokens: '3101134286'
-        servers:
-        - 127.0.0.1:6379:1
-        redis: true
+          listen: 127.0.0.1:9102
+          env: network
+          datacenter: localdc
+          rack: localrack
+          dyn_listen: 127.0.0.1:9101
+          tokens: '3101134286'
+          servers:
+          - 127.0.0.1:6379:1
+          redis: true
 
 ####b. Two nodes cluster
-       dynomite1.yml file
-         
-         dyn_o_mite:
+    dynomite1.yml 
+      
+       dyn_o_mite:
          listen: 127.0.0.1:9102
          env: network
          datacenter: localdc
@@ -37,6 +37,18 @@ Please follow our README.md to compile and build Dynomite from source. Note that
          - 127.0.0.1:6379:1
          redis: true
 
- 
+   dynomite1.yml
+         dyn_o_mite:
+           listen: 127.0.0.1:8102
+           env: network
+           datacenter: localdc
+           rack: localrack
+           dyn_listen: 127.0.0.1:8101
+           tokens: '3101134286'
+           dyn_seeds:
+           - 127.0.0.2:8101:localrack:localdc:437425602
+           servers:
+           - 127.0.0.1:22122:1
+           redis: true
 
   
