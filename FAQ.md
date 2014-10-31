@@ -16,4 +16,4 @@ Cassandra can't handle a very high number of client connections (think [C10K pro
 Do you employ a Read-Modify-Write pattern? Do you love Redis and its API (set, list, hash)?  Do you want to simplify your cluster management? If you answered yes to these questions, then Dynomite is for you.
 
 ###Why not use Redis cluster? 
-Dynomite is a peer-to-peer system.  Redis cluster is multi master/slave system.  You pick.
+Dynomite is a peer-to-peer system.  Redis cluster is multi master/slave system.  You should choose whichever system works best for you.
