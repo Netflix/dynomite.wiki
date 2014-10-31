@@ -1,3 +1,6 @@
-Getting Started...  
+In this setup, we will use Redis with Dynomite.  For Memcached, it is very similar and you just have replace Redis installation with Memcached installation.
 
-#Setup and Installation  
+###Install Redis
+dddddd
+
+###Build Dynomite
