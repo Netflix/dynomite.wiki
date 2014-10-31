@@ -1,5 +1,6 @@
 ##What is the relationship between a rack and a data center?
-aaaaaa
+A Dynomite cluster has a group of data centers and each data center has a number of racks.
+Each rack consists of a number of nodes.  Note that different racks can have different numbers of nodes.  Similarly, different data centers can have different numbers of racks.
 
 ##What does consistency mean? 
 fdddd
