@@ -32,7 +32,7 @@ Please follow our README.md to compile and build Dynomite from source. Note that
          dyn_listen: 127.0.0.1:9101
          tokens: '3101134286'
          dyn_seeds:
-         - 127.0.0.2:8101:localrack:localdc:437425602
+         - 127.0.0.2:9101:localrack:localdc:437425602
          servers:
          - 127.0.0.1:6379:1
          redis: true
@@ -40,16 +40,16 @@ Please follow our README.md to compile and build Dynomite from source. Note that
     dynomite1.yml
 
          dyn_o_mite:
-           listen: 127.0.0.1:8102
+           listen: 127.0.0.2:9102
            env: network
            datacenter: localdc
            rack: localrack
-           dyn_listen: 127.0.0.1:8101
-           tokens: '3101134286'
+           dyn_listen: 127.0.0.2:9101
+           tokens: '437425602'
            dyn_seeds:
-           - 127.0.0.2:8101:localrack:localdc:437425602
+           - 127.0.0.1:9101:localrack:localdc:3101134286
            servers:
-           - 127.0.0.1:22122:1
+           - 127.0.0.2:6379:1
            redis: true
 
   
