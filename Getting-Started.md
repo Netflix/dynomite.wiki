@@ -36,8 +36,9 @@ Please follow our README.md to compile and build Dynomite from source. Note that
          servers:
          - 127.0.0.1:6379:1
          redis: true
+-----------------------------
+    dynomite1.yml
 
-   dynomite1.yml
          dyn_o_mite:
            listen: 127.0.0.1:8102
            env: network
