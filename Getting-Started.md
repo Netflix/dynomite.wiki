@@ -8,7 +8,8 @@ Please follow our README.md to compile and build Dynomite from source. Note that
 
 ###3. Configuration
 ####a. One node cluster: 
-      dynomite.yml
+    dynomite.yml
+
         dyn_o_mite:
         listen: 127.0.0.1:9102
         env: network
