@@ -6,7 +6,7 @@ Each rack consists of a number of nodes.  Note that different racks can have dif
 ###What is a replication factor? 
 In a Dynomite cluster, each rack contains a complete set of data. Replication factor is the number of complete data copies in a data center.  In short, it is the number of racks in a data center.
 
-###What are the currently supported data structure servers?
+###What are the currently supported datastore servers?
 Redis and Memcached.
 
 ###Why not just use Cassandra?
