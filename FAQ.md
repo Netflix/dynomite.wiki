@@ -21,3 +21,6 @@ Do you employ a Read-Modify-Write pattern? Do you love Redis and its API (set, l
 
 ###Why not use Redis cluster? 
 Dynomite is a peer-to-peer system.  Redis cluster is multi master/slave system.  You should choose whichever system works best for you.
+
+###What do we need to install before building Dynomite?
+You need to install libevent, autoconf, libtool, and either Memcached or Redis
