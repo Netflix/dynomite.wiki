@@ -27,4 +27,5 @@ You need to install libevent, autoconf, libtool, and either Memcached or Redis
 
 ###How can we monitor a Dynomite process?
 There is an admin port that you can access with http protocol to pull out statistical information from a running Dynomite process. 
+
     curl 'http://localhost:22222/info'
