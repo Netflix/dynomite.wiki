@@ -52,4 +52,8 @@ Please follow our [README.md](https://github.com/Netflix/dynomite/blob/master/RE
            - 127.0.0.2:6379:1
            redis: true
 
-  
+  ###4. Run
+       Assume you have gone through the build process and produced the binary file "dynomite".
+       To run dynomite, you can run "dynomite -c dynomite.yml".  If you want to start a 2 node cluster with those two yaml files, you can open 2 terminals and run:
+         Terminal 1: $ dynomite -c dynomite1.yml
+         Terminal 2: $ dynomite -c dynomite2.yml
