@@ -16,7 +16,7 @@ Furthermore, to achieve the same throughputs, and latencies as Dynomite, using C
 
 If you need more consistency, Cassandra at this point provides a better solution. However, Dynomite is going to provide different levels of consistencies very soon.  Stay tuned.
 
-###Why not use MC Router? 
+###Why not use McRouter? 
 Do you employ a Read-Modify-Write pattern? Do you love Redis and its API (set, list, hash)?  Do you want to simplify your cluster management leveraging a peer-to-peer system? Do you want to avoid an extra network hop that McRouter introduces? If you answered yes to these questions, then Dynomite is for you.
 
 ###Why not use Redis cluster? 
