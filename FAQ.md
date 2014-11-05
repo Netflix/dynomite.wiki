@@ -22,6 +22,9 @@ Do you employ a Read-Modify-Write pattern? Do you love Redis and its API (set, l
 ###Why not use Redis cluster? 
 Dynomite is a peer-to-peer system.  Redis cluster is multi master/slave system.  You should choose whichever system works best for you.
 
+###Why not use Twemproxy?
+Twemproxy, as the name recalls, is just a proxy to route Memcached or Redis requests in a consistent hashing mechanism to a pool of Memcached or Redis servers. You can consider Dynomite as a superset of Twemproxy's features. Indeed, Dynomite was originally a fork of Twemproxy before we went off to our own path.   
+
 ###What do we need to install before building Dynomite?
 You need to install libevent, autoconf, libtool, and either Memcached or Redis
 
@@ -33,6 +36,7 @@ There is an admin port that you can access with HTTP protocol to pull out statis
 ###Is this a fork from twemproxy?
 
  Yes, it is. When we started we realized that a bunch of work already there in twemproxy to get us progress quickly.  However, since our design is so different from twemproxy's design, we eventually had to do what is best for our project while still retaining all twemproxy's commit histories, its copyright notices and also other open sources' copyright notices that twemproxy uses, e.g. the FreeBSD code from University of Berkeley.
+
 
 ###Why is it written in C?
  We were evaluating the pros and cons between a JVM language (Java/Scala), Go, or C/C++.  A JVM language will force us to worry about GC and we don't have a deterministic control over it.  Go seems to be a new and interesting language. However, at the time we explored it, it still had long GC issues in some cases and plus, not many detailed documents available on the internet to give us the confidence.  C/C++ give us a total control we can get the best possible performance to avoid the bottleneck issue in our layer.  We finally settled on C as we don't need many features from C++ and if we do, converting a C project to a C++ project should be straight forward.
