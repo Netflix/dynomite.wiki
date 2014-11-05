@@ -32,4 +32,4 @@ There is an admin port that you can access with http protocol to pull out statis
 
 ###Is this a fork from twemproxy?
 
- Yes, it is. When we started we realized that a bunch of works already there in twemproxy to get us progress quickly.  However, since our design is so different from twemproxy's design, we eventually had to do what is best for our project while still retaining all twemproxy's commit histories, its copyright notices and also other open source's copyright notices that twemproxy uses.  
+ Yes, it is. When we started we realized that a bunch of works already there in twemproxy to get us progress quickly.  However, since our design is so different from twemproxy's design, we eventually had to do what is best for our project while still retaining all twemproxy's commit histories, its copyright notices and also other open sources' copyright notices that twemproxy uses, e.g. the FreeBSD code from University of Berkeley.
