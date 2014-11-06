@@ -48,4 +48,4 @@ to manage a multi-region Dynomite cluster in AWS cloud.  We will open source thi
 ###What client can we use to connect to Dynomite?
 If you are using a JVM language, we have our Java client, Dyno, for you.
 It has many advanced features and you can read more about it at http://github.com/Netflix/dyno.
-Otherwise, you can use just any other Memcached or Redis client out there to connect but of course, we will not have those advanced features Dyno provide.
+Otherwise, you can use just any other Memcached or Redis client out there to connect but of course, you will not have those advanced features Dyno provide such as failover strategy, retries strategy, etc.
