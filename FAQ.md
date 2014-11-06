@@ -40,3 +40,7 @@ There is an admin port that you can access with HTTP protocol to pull out statis
 
 ###Why is it written in C?
  We were evaluating the pros and cons between a JVM language (Java/Scala), Go, or C/C++.  A JVM language will force us to worry about GC and we don't have a deterministic control over it.  Go seems to be a new and interesting language. However, at the time we explored it, it still had long GC issues in some cases and plus, not many detailed documents available on the internet to give us the confidence.  C/C++ give us a total control we can get the best possible performance to avoid the bottleneck issue in our layer.  We finally settled on C as we don't need many features from C++ and if we do, converting a C project to a C++ project should be straight forward.
+
+###Is there something like Priam for Cassandra?
+ Yes, there is.  We call this 'Florida' and it will play the similar role as Priam for helping
+to manage a multi-region Dynomite cluster in AWS cloud.  We will open source this soon.
