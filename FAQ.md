@@ -44,3 +44,8 @@ There is an admin port that you can access with HTTP protocol to pull out statis
 ###Is there something like Priam for Cassandra?
  Yes, there is.  We call this 'Florida' and it will play the similar role as Priam for helping
 to manage a multi-region Dynomite cluster in AWS cloud.  We will open source this soon.
+
+###What client can we use to connect to Dynomite?
+If you are using a JVM language, we have our Java client, Dyno, for you.
+It has many advanced features and you can read more about it at http://github.com/Netflix/dyno.
+Otherwise, you can use just any other Memcached or Redis client out there to connect but of course, we will not have those advanced features Dyno provide.
