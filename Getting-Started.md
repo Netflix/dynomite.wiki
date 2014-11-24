@@ -53,7 +53,7 @@ Please follow our [README.md](https://github.com/Netflix/dynomite/blob/master/RE
            redis: true
 
 
-  ###4. Start the cluster(s)
+###4. Start the cluster(s)
 
        Assume you have gone through the build process and produced the binary file "dynomite".
        To run a one node dynomite cluster using the above config, you can run 
