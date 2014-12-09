@@ -8,51 +8,18 @@ Please follow our [README.md](https://github.com/Netflix/dynomite/blob/master/RE
 
 ###3. Configuration
 ####a. One node cluster: 
-    dynomite.yml
+       https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_single.yml  
 
-        dyn_o_mite:
-          listen: 127.0.0.1:9102
-          env: network
-          datacenter: localdc
-          rack: localrack
-          dyn_listen: 127.0.0.1:9101
-          tokens: '3101134286'
-          servers:
-          - 127.0.0.1:6379:1
-          redis: true
+####b. Two nodes cluster (one datacenter with 2 racks)
 
-####b. Two nodes cluster
-    dynomite1.yml 
-      
-       dyn_o_mite:
-         listen: 127.0.0.1:9102
-         env: network
-         datacenter: localdc
-         rack: localrack
-         dyn_listen: 127.0.0.1:9101
-         tokens: '3101134286'
-         dyn_seeds:
-         - 127.0.0.2:9101:localrack:localdc:437425602
-         servers:
-         - 127.0.0.1:6379:1
-         redis: true
------------------------------
-    dynomite1.yml
+       https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_dc1_rack1.yml
+       https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_dc1_rack2.yml
+    
+####c. Two nodes cluster (two data center each having one rack)
+       https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_mul_dc1.yml
+       https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_mul_dc2.yml
 
-         dyn_o_mite:
-           listen: 127.0.0.2:9102
-           env: network
-           datacenter: localdc
-           rack: localrack
-           dyn_listen: 127.0.0.2:9101
-           tokens: '437425602'
-           dyn_seeds:
-           - 127.0.0.1:9101:localrack:localdc:3101134286
-           servers:
-           - 127.0.0.2:6379:1
-           redis: true
-
-####c. 6-node cluster (3 racks with 2 nodes on each)
+####d. 6-node cluster (3 racks with 2 nodes on each)
     dyn_o_mite:
          datacenter: us-east-1
          distribution: vnode
