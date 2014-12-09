@@ -12,16 +12,16 @@ These examples are for redis.  If you remove redis property, they will become me
 ####a. One node cluster: 
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_single.yml  
 
-####b. Two nodes cluster (one datacenter with 2 racks)
+####b. Two-nodes cluster in one datacenter with 2 racks
 
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_dc1_rack1.yml
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_dc1_rack2.yml
     
-####c. Two nodes cluster (two datacenter each having one rack)
+####c. Two-nodes cluster in two datacenters each having one rack
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_mul_dc1.yml
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_mul_dc2.yml
 
-####d. 6-node cluster (one datacenter with 3 racks each having 2 nodes)
+####d. 6-node cluster in one datacenter with 3 racks, each having 2 nodes
     dyn_o_mite:
          datacenter: us-east-1
          distribution: vnode
