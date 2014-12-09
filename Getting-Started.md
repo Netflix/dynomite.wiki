@@ -24,7 +24,6 @@ These examples are for redis.  If you remove redis property, they will become me
 ####d. 6-node cluster in one datacenter with 3 racks, each having 2 nodes
     dyn_o_mite:
          datacenter: us-east-1
-         distribution: vnode
          dyn_listen: 0.0.0.0:9101
          dyn_seed_provider: simple_provider
          dyn_seeds:
@@ -33,9 +32,7 @@ These examples are for redis.  If you remove redis property, they will become me
          - ec2-54-181-51-12.compute-1.amazonaws.com:9101:rack-v1:us-east-1:3530913378
          - ec2-54-129-121-134.compute-1.amazonaws.com:9101:rack-v0:us-east-1:3530913378
          - ec2-23-123-53-122.compute-1.amazonaws.com:9101:rack-v2:us-east-1:3530913378
-         hash: murmur
          listen: 0.0.0.0:9102
-         preconnect: true
          servers:
          - 127.0.0.1:6380:1
          timeout: 30000
@@ -46,7 +43,6 @@ These examples are for redis.  If you remove redis property, they will become me
 -----------------------------
     dyn_o_mite:
          datacenter: us-east-1
-         distribution: vnode
          dyn_listen: 0.0.0.0:9101
          dyn_seed_provider: simple_provider
          dyn_seeds:
@@ -55,9 +51,7 @@ These examples are for redis.  If you remove redis property, they will become me
          - ec2-23-123-53-122.compute-1.amazonaws.com:9101:rack-v2:us-east-1:3530913378
          - ec2-54-129-121-134.compute-1.amazonaws.com:9101:rack-v0:us-east-1:3530913378
          - ec2-54-181-51-12.compute-1.amazonaws.com:9101:rack-v1:us-east-1:3530913378
-         hash: murmur
          listen: 0.0.0.0:9102
-         preconnect: true
          servers:
          - 127.0.0.1:6380:1
          timeout: 30000
@@ -68,7 +62,6 @@ These examples are for redis.  If you remove redis property, they will become me
 -----------------------------
     dyn_o_mite:
          datacenter: us-east-1
-         distribution: vnode
          dyn_listen: 0.0.0.0:9101
          dyn_seed_provider: simple_provider
          dyn_seeds:
@@ -77,9 +70,7 @@ These examples are for redis.  If you remove redis property, they will become me
          - ec2-54-129-121-134.compute-1.amazonaws.com:9101:rack-v0:us-east-1:3530913378
          - ec2-23-123-53-122.compute-1.amazonaws.com:9101:rack-v2:us-east-1:3530913378
          - ec2-54-181-51-12.compute-1.amazonaws.com:9101:rack-v1:us-east-1:3530913378
-         hash: murmur
          listen: 0.0.0.0:9102
-         preconnect: true
          servers:
          - 127.0.0.1:6380:1
          timeout: 30000
@@ -90,7 +81,6 @@ These examples are for redis.  If you remove redis property, they will become me
 -----------------------------
     dyn_o_mite:
          datacenter: us-east-1
-         distribution: vnode
          dyn_listen: 0.0.0.0:9101
          dyn_seed_provider: simple_provider
          dyn_seeds:
@@ -99,9 +89,7 @@ These examples are for redis.  If you remove redis property, they will become me
          - ec2-54-111-131-14.compute-1.amazonaws.com:9101:rack-v1:us-east-1:1383429731
          - ec2-23-123-53-122.compute-1.amazonaws.com:9101:rack-v2:us-east-1:3530913378
          - ec2-54-129-121-134.compute-1.amazonaws.com:9101:rack-v0:us-east-1:3530913378
-         hash: murmur
          listen: 0.0.0.0:9102
-         preconnect: true
          servers:
          - 127.0.0.1:6380:1
          timeout: 30000
@@ -112,7 +100,6 @@ These examples are for redis.  If you remove redis property, they will become me
 -----------------------------
     dyn_o_mite:
          datacenter: us-east-1
-         distribution: vnode
          dyn_listen: 0.0.0.0:9101
          dyn_seed_provider: simple_provider
          dyn_seeds:
@@ -121,9 +108,7 @@ These examples are for redis.  If you remove redis property, they will become me
          - ec2-54-191-177-122.compute-1.amazonaws.com:9101:rack-v2:us-east-1:1383429731
          - ec2-54-181-51-12.compute-1.amazonaws.com:9101:rack-v1:us-east-1:3530913378
          - ec2-23-123-53-122.compute-1.amazonaws.com:9101:rack-v2:us-east-1:3530913378
-         hash: murmur
          listen: 0.0.0.0:9102
-         preconnect: true
          servers:
          - 127.0.0.1:6380:1
          timeout: 30000
@@ -135,9 +120,7 @@ These examples are for redis.  If you remove redis property, they will become me
     dyn_o_mite:
          auto_eject_hosts: true
          datacenter: us-east-1
-         distribution: vnode
          dyn_listen: 0.0.0.0:9101
-         dyn_read_timeout: 15000
          dyn_seed_provider: simple_provider
          dyn_seeds:
          - ec2-54-111-131-14.compute-1.amazonaws.com:9101:rack-v1:us-east-1:1383429731
@@ -145,9 +128,7 @@ These examples are for redis.  If you remove redis property, they will become me
          - ec2-54-191-177-122.compute-1.amazonaws.com:9101:rack-v2:us-east-1:1383429731
          - ec2-54-181-51-12.compute-1.amazonaws.com:9101:rack-v1:us-east-1:3530913378
          - ec2-54-129-121-134.compute-1.amazonaws.com:9101:rack-v0:us-east-1:3530913378
-         hash: murmur
          listen: 0.0.0.0:9102
-         preconnect: true
          servers:
          - 127.0.0.1:6380:1
          timeout: 30000
