@@ -7,6 +7,8 @@ Please follow the instructions on this website to download and install Redis: ht
 Please follow our [README.md](https://github.com/Netflix/dynomite/blob/master/README.md) to compile and build Dynomite from source. Note that we only test Dynomite on Linux environments so we recommend compiling and building Dynomite on a Linux system.
 
 ###3. Configuration
+These examples are for redis.  If you remove redis property, they will become memcached configured files.
+
 ####a. One node cluster: 
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_single.yml  
 
@@ -15,11 +17,11 @@ Please follow our [README.md](https://github.com/Netflix/dynomite/blob/master/RE
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_dc1_rack1.yml
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_dc1_rack2.yml
     
-####c. Two nodes cluster (two data center each having one rack)
+####c. Two nodes cluster (two datacenter each having one rack)
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_mul_dc1.yml
        https://github.com/Netflix/dynomite/blob/master/conf/dyn_redis_mul_dc2.yml
 
-####d. 6-node cluster (3 racks with 2 nodes on each)
+####d. 6-node cluster (one datacenter with 3 racks each having 2 nodes)
     dyn_o_mite:
          datacenter: us-east-1
          distribution: vnode
