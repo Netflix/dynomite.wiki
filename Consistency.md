@@ -1,3 +1,9 @@
-Consistency in Dynomite is a top priority. 
+Consistency has been introduced to Dynomite in version 0.5.0 in the local region. There are two configurations.
 
-In this release, our priority is high availability.  We will address consistency issues in the next releases.  For this release, if your use case is to store time series data in a high frequency, you can start using Dynomite now.
+**LOCAL_ONE**
+Reads and writes are propagated synchronously only to the node in local ASG and asynchronously replicated to other ASGs and regions.
+
+**LOCAL_QUORUM**
+Reads and writes are propagated synchronously to quorum number of nodes in the local region and asynchronously to the rest.
+
+Consistency can be configured for read or write operations separately (clusterwide)
