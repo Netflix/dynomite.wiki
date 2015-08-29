@@ -38,7 +38,7 @@ These examples are for redis.  If you remove redis property, they will become me
          timeout: 30000
          tokens: '1383429731'
          rack: rack-v1
-         redis: true
+         data_store: 0
 
 -----------------------------
     dyn_o_mite:
@@ -57,7 +57,7 @@ These examples are for redis.  If you remove redis property, they will become me
          timeout: 30000
          tokens: '1383429731'
          rack: rack-v0
-         redis: true
+         data_store: 0
 
 -----------------------------
     dyn_o_mite:
@@ -76,7 +76,7 @@ These examples are for redis.  If you remove redis property, they will become me
          timeout: 30000
          tokens: '1383429731'
          rack: rack-v2
-         redis: true
+         data_store: 0
 
 -----------------------------
     dyn_o_mite:
@@ -95,7 +95,7 @@ These examples are for redis.  If you remove redis property, they will become me
          timeout: 30000
          tokens: '3530913378'
          rack: rack-v1
-         redis: true
+         data_store: 0
 
 -----------------------------
     dyn_o_mite:
@@ -114,7 +114,7 @@ These examples are for redis.  If you remove redis property, they will become me
          timeout: 30000
          tokens: '3530913378'
          rack: rack-v0
-         redis: true
+         data_store: 0
 
 -----------------------------
     dyn_o_mite:
@@ -134,7 +134,7 @@ These examples are for redis.  If you remove redis property, they will become me
          timeout: 30000
          tokens: '3530913378'
          rack: rack-v2
-         redis: true
+         data_store: 0
 
 
 ###4. Start the cluster(s)
