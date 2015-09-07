@@ -7,7 +7,7 @@ Reads and writes are propagated synchronously only to the node in the local Rack
 **DC_QUORUM**:
 Reads and writes are propagated synchronously to quorum number of nodes in the local region and asynchronously to the rest.
 
-Consistency can be configured for read or write operations separately (clusterwide). Adding consistency can be done through the stats port (default 22122): 
+Consistency can be configured for read or write operations separately (clusterwide). Adding consistency can be done through the stats port (default 22222): 
 
     curl http://localhost:22222/set_consistency/read/dc_quorum
 
