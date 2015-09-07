@@ -10,9 +10,9 @@ Reads and writes are propagated synchronously to quorum number of nodes in the l
 
 Adding consistency can be done through the stats port: 
 
-  curl http://localhost:22222/set_consistency/read/local_quorum
+    curl http://localhost:22222/set_consistency/read/local_quorum
 
-  curl http://localhost:22222/set_consistency/write/local_quorum
+    curl http://localhost:22222/set_consistency/write/local_quorum
 
 
 Consistency can be configured for read or write operations separately (clusterwide)
