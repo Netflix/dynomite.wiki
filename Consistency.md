@@ -15,7 +15,7 @@ Consistency can be configured for read or write operations separately (clusterwi
 
 To check the node level consistency:
 
-    curl "http://localhost:22222/get_consistency"
+    curl http://localhost:22222/get_consistency
 
 For example the output can be
     
