@@ -1,4 +1,4 @@
-Consistency in the local region has been introduced to Dynomite in version 0.5.3. Consistency can be configured for read or write operations separately (clusterwide). There are two configurations.
+Tunable consistency in the local region has been introduced to Dynomite in version 0.5.3. The consistency level specifies how many replicas must respond to a write/read request before returning data to the client application. Consistency can be configured for read or write operations separately (cluster-wide). There are two configurations.
 
 **DC_ONE**:
 Reads and writes are propagated synchronously only to the node in the local Rack (Availability Zone) and asynchronously replicated to other Racks and regions.
