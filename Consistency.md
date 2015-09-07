@@ -9,7 +9,7 @@ Reads and writes are propagated synchronously to quorum number of nodes in the l
 
 ## Configuration
 
-There are two ways to configure consistency. The first is in the YAML file and it is picked up when on Dynomite's start. The entries in the YAML must appear as follows (the values are case insensitive):
+There are two ways to configure consistency. The first is in the YAML file and it is picked up on Dynomite's start. The entries in the YAML must appear as follows (the values are case insensitive):
 
     read_consistency: dc_quorum
     write_consistency: dc_quorum
