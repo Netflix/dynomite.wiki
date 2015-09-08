@@ -5,7 +5,7 @@ Reads and writes are propagated synchronously only to the node in the local rack
 
 
 **DC_QUORUM**:
-Reads and writes are propagated synchronously to quorum number of nodes in the local region and asynchronously to the rest. The DC_QUORUM configuration writes to the number of nodes that make up a quorum. A quorum is calculated, and then rounded down to a whole number. A quorum of responses are returned to the client.
+Reads and writes are propagated synchronously to quorum number of nodes in the local data center and asynchronously to the rest. The DC_QUORUM configuration writes to the number of nodes that make up a quorum. A quorum is calculated, and then rounded down to a whole number. The operation succeeds if the read/write succeeded on a quorum number of nodes.
 
 ## Configuration
 
@@ -17,7 +17,6 @@ There are two ways to configure consistency. The first is in the YAML file and i
 The second is during run time through the admin port (default 22222) recursively on all nodes: 
 
     $ curl http://localhost:22222/set_consistency/read/dc_quorum
-
     $ curl http://localhost:22222/set_consistency/write/dc_quorum
 
 To check the node level consistency:
