@@ -14,7 +14,7 @@ There are two ways to configure consistency. The first is in the YAML file and i
     read_consistency: dc_quorum
     write_consistency: dc_quorum
 
-The second is during run time through the admin port (default 22222) recursively on all nodes: 
+The second is during run time through the admin port (default 22222) on all nodes: 
 
     $ curl http://localhost:22222/set_consistency/read/dc_quorum
     $ curl http://localhost:22222/set_consistency/write/dc_quorum
