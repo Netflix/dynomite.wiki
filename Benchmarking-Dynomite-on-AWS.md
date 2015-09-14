@@ -42,4 +42,4 @@ At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we s
 
 ## Conclusion
 
-This test was performed in order to give us some more insights about Dynomite and how to size our clusters. Probably one can achieve better results with better nodes and fewer number of nodes. 
+This test was performed in order to give us some more insights about Dynomite and how to size our clusters. Probably one can achieve better results with better nodes and fewer number of nodes. One other observation is that these tests need to be performed in a short amount time. AWS tends to throttle throughput if the benchmark application is running for a long time.
