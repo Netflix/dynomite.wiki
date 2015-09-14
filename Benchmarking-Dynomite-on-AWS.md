@@ -28,7 +28,7 @@ Dynomite Cluster
 
 ![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853501/b7e5447e-5ab8-11e5-93c2-6d04c2375e41.png)
 
-The throughput graphs above indicate that Dynomite can scale horizontally in terms of throughput. Therefore, it can handle even more traffic by increasing the number of nodes per region.
+The throughput graphs indicate that Dynomite can scale horizontally in terms of throughput. Therefore, it can handle even more traffic by increasing the number of nodes per region.
 
 Moreover, on a per node basis with r3.2xlarge nodes Dynomite can roughly process 33K reads OPS and around 10K write OPS concurrently from the client. This is because the traffic coming to each node is replicated in us_east_1 in 2 additional availability zones, therefore dribbling the effective throughput on a per node basis. For 1KB payload, as the graphs show the main bottleneck is the network (potentially being around 1Gbps - EC2 instances just say "high" network). Therefore, switching to 10Gbps, Dynomite can potentially provide even faster throughput.
 
