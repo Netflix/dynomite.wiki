@@ -39,6 +39,6 @@ The average and median latency values show that Dynomite can provide sub-millise
 
 At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 99th percentile latency, as Dynomite's node effect is <2%.
 
-* Conclusion
+## Conclusion
 
 This test was performed in order to give us some more insights about Dynomite and how to size our clusters. Probably one can achieve better results with better nodes and fewer number of nodes. 
