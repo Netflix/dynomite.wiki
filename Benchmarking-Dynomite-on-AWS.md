@@ -20,7 +20,7 @@ Dynomite Cluster
 * Number of nodes: 3-48 (doubling every time)
 * Region: us_east_1
 * EC2 instance type: r3.2xlarge (61GB RAM, 8 CPU cores, Network throughput: high)
-* Consistency: disabled (quorum_one)
+* Consistency: disabled (DC_ONE)
 * % of RAM used by data store: 95% 
 
 ## Linear Scale Test
@@ -43,4 +43,4 @@ At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we s
 
 ## Conclusion
 
-This test was performed in order to give us some more insights about Dynomite and how to size our clusters. Probably one can achieve better results with better nodes and fewer number of nodes. One other observation is that these tests need to be performed in a short amount time. AWS tends to throttle throughput if the benchmark application is running for a long time.
+This test was performed in order to give us some more insights about Dynomite and how to size our clusters. Probably one can achieve better results with better nodes and fewer number of nodes. One other observation is that AWS tends to throttle throughput if the benchmark application is running for a long time. As a future work, we plan to show further results with the consistency feature enabled.
