@@ -24,6 +24,7 @@ Dynomite Cluster
 * Consistency: disabled (DC_ONE)
 * % of RAM used by data store: 95% 
 
+The test was performed in a single region with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone.
 ## Linear Scale Test
 
 ![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853501/b7e5447e-5ab8-11e5-93c2-6d04c2375e41.png)
