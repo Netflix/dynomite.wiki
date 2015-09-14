@@ -1,4 +1,4 @@
-![Dynomite speed until different workloads](https://cloud.githubusercontent.com/assets/4562887/9853192/468c39e6-5ab7-11e5-8275-e7ecfb525172.png)In this part, we are going to show some of the performance tests with Dynomite. This section is divided
+In this part, we are going to show some of the performance tests with Dynomite. This section is divided
 
 
 ## Linear Scale Test
@@ -25,7 +25,7 @@ Dynomite Cluster
 * Consistency: disabled (quorum_one)
 * % of RAM used by data store: 95% 
 
-
+![Dynomite speed until different workloads](https://cloud.githubusercontent.com/assets/4562887/9853192/468c39e6-5ab7-11e5-8275-e7ecfb525172.png)
 
 ## Other Performance Tests
 
