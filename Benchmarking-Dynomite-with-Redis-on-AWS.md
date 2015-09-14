@@ -1,5 +1,5 @@
 
-One of Dynomite's top priorities is to be able to scale a data store linearly with growing traffic demands. We have a symmetric deployment model at Netflix where Dynomite is deployed in every AWS zone and sized equally, as in same number of nodes in every zone. We want the capability to simultaneously scale Dynomite in every zone linearly as traffic grows in that region. 
+One of Dynomite's top priorities is to be able to scale a data store linearly with growing traffic demands. We have a symmetric deployment model at Netflix where Dynomite is deployed in every AWS zone and sized equally, as in same number of nodes in every zone. We want the capability to simultaneously scale Dynomite in every zone linearly as traffic grows in that region. Hence we performed some stress tests of Dynomite with Redis. From these tests we received a lot of intuition that assisted us in improving our code base.
 
 ## Test Setup
 
