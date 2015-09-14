@@ -25,6 +25,8 @@ Dynomite Cluster
 * Consistency: disabled (quorum_one)
 * % of RAM used by data store: 95% 
 
+
+
 ## Other Performance Tests
 
 
