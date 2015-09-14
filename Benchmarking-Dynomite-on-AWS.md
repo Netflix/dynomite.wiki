@@ -1,8 +1,7 @@
-## Linear Scale Test
 
 One of our top priorities of Dynomite is to be able to scale a data store linearly with growing traffic demands. We have a symmetric deployment model at Netflix where Dynomite is deployed in every AWS zone and sized equally, as in same number of nodes in every zone. We want the capability to simultaneously scale Dynomite in every zone linearly as traffic grows in that region. 
 
-We conducted a simple load test to prove this ability of Dynomite. 
+## Test Setup
 
 Client (workload generator) Cluster
 * Client: [Dyno Java client](https://github.com/Netflix/dyno)
@@ -17,12 +16,14 @@ Client (workload generator) Cluster
 
 Dynomite Cluster
 * Data store: Redis 2.8.9
+* Operating system: Ubuntu 14.04.2 LTS
 * Number of nodes: 3-48 (doubling every time)
 * Region: us_east_1
 * EC2 instance type: r3.2xlarge (61GB RAM, 8 CPU cores, Network throughput: high)
 * Consistency: disabled (quorum_one)
 * % of RAM used by data store: 95% 
 
+## Linear Scale Test
 
 ![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853501/b7e5447e-5ab8-11e5-93c2-6d04c2375e41.png)
 
@@ -34,7 +35,7 @@ Note that the actual provisioning formula is even more complicated as it is also
 
 ![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853508/ba0673ea-5ab8-11e5-8931-452bfc21627b.png)
 
-The average and median latency values show that Dynomite can provide sub-millisecond latency to the client. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency. Note that ny Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the latency. 
+The average and median latency values show that Dynomite can provide sub-millisecond latency to the client. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency. Note that by Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the latency. 
 
 ![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853510/bcce29ce-5ab8-11e5-99d5-369981d895ca.png)
 
