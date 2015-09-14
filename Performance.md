@@ -25,7 +25,11 @@ Dynomite Cluster
 * Consistency: disabled (quorum_one)
 * % of RAM used by data store: 95% 
 
-![Dynomite speed until different workloads](https://cloud.githubusercontent.com/assets/4562887/9853192/468c39e6-5ab7-11e5-8275-e7ecfb525172.png)
+![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853501/b7e5447e-5ab8-11e5-93c2-6d04c2375e41.png)
+
+![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853508/ba0673ea-5ab8-11e5-8931-452bfc21627b.png)
+
+![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853510/bcce29ce-5ab8-11e5-99d5-369981d895ca.png)
 
 ## Other Performance Tests
 
