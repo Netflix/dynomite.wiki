@@ -5,6 +5,7 @@ One of our top priorities of Dynomite is to be able to scale a data store linear
 We conducted a simple load test to prove this ability of Dynomite. 
 
 Client (workload generator) Cluster
+* Client: [Dyno Java client](https://github.com/Netflix/dyno)
 * Number of nodes: 24
 * Region: us_east_1
 * EC2 instance type: m3.2xlarge (30GB RAM, 8 CPU cores, Network throughput: high)
