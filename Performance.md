@@ -25,11 +25,21 @@ Dynomite Cluster
 * Consistency: disabled (quorum_one)
 * % of RAM used by data store: 95% 
 
+
 ![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853501/b7e5447e-5ab8-11e5-93c2-6d04c2375e41.png)
+
+The throughput graphs above indicate that Dynomite can scale horizontally in terms of throughput. Therefore, it can handle even more traffic by increasing the number of nodes in a region.
+
+The throughput graphs indicate that on a per node basis with r3.2xlarge nodes Dynomite can process 33K reads OPS and around 10K write OPS from the client. This is because the traffic coming to each node is replicated in us_east_1 in 2 additional racks, therefore dribbling the effective throughput. Note that the actual provisioning formula is even more complicated as it is also affected by the design of the client application. In any case, for 1KB payload, the main bottleneck is the network. Therefore, switching to 10Gbps, Dynomite can provide even faster throughput.
 
 ![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853508/ba0673ea-5ab8-11e5-8931-452bfc21627b.png)
 
+The average and median latency values show that Dynomite can provide sub-millisecond latency to the client. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency. Note that ny Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the latency. 
+
 ![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853510/bcce29ce-5ab8-11e5-99d5-369981d895ca.png)
+
+At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 99th percentile latency, as Dynomite's node effect is <2%.
+
 
 ## Other Performance Tests
 
