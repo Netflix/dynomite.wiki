@@ -26,7 +26,7 @@ Dynomite Cluster
 The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone.
 ## Linear Scale Test
 
-![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/12148455/10744548/f57f202e-7bf7-11e5-8bc9-85b26b7bae98.png)
+![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/12148455/10744925/cbec3cb2-7bfa-11e5-8036-a3fec8fd7202.png)
 
 The throughput graphs indicate that Dynomite can scale horizontally in terms of throughput. Therefore, it can handle even more traffic by increasing the number of nodes per region.
 
@@ -34,7 +34,7 @@ Moreover, on a per node basis with r3.2xlarge nodes, Dynomite can roughly proces
 
 However, the actual provisioning formula is more complicated as it is also affected by the design of the client application. For example, to get full benefit of a Dynomite cluster the number of client nodes on a per availability zone at the client application must be larger than the corresponding ones on Dynomite. This will ensure that the client traffic is evenly distributed across the Dynomite cluster. Moreover, one has also take into account the thread locking on the client side. 
 
-![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863859/ba5158a2-5af8-11e5-867d-13a8087798bf.png)
+![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/12148455/10744944/f2c52e8e-7bfa-11e5-8cd9-a3d01b4dcd29.png)
 
 The average and median latency values show that Dynomite can provide sub-millisecond latency to the client application. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency and the rest of it is a result of network latency. Finally, by Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. 
 
