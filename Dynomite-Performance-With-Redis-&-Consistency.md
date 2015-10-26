@@ -38,7 +38,7 @@ However, the actual provisioning formula is more complicated as it is also affec
 
 The average and median latency values show that Dynomite can provide sub-millisecond latency to the client application. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency and the rest of it is a result of network latency. Finally, by Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. 
 
-![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863861/bc9349ae-5af8-11e5-8e96-ec6377c31826.png)
+![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/12148455/10744967/0c7cea06-7bfb-11e5-888c-eb6468e7d0a2.png)
 
 At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 99th percentile latency, as Dynomite's node effect is <2%.
 
