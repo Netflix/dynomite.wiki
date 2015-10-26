@@ -14,3 +14,12 @@ Client (workload generator) Cluster:
 * Read/Write ratio: 80:20 ratio starting at 1000 writes for a 3 node Dynomite Cluster and scaling up as the cluster size increases.
 * Number of Keys: 1M
 * Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
+
+Dynomite Cluster
+* Data store: Redis 2.8.9
+* Operating system: Ubuntu 14.04.2 LTS
+* Number of nodes: 3-48 (doubling every time)
+* Region: us-east-1
+* EC2 instance type: r3.2xlarge (61GB RAM, 8 CPU cores, Network throughput: high)
+* Consistency: Enabled (DC_QUORUM)
+* % of RAM used by data store: 95% 
