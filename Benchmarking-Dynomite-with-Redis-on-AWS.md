@@ -35,10 +35,10 @@ Moreover, on a per node basis with r3.2xlarge nodes, Dynomite can roughly proces
 
 However, the actual provisioning formula is more complicated as it is also affected by the design of the client application. For example, to get full benefit of a Dynomite cluster the number of client nodes on a per availability zone at the client application must be larger than the corresponding ones on Dynomite. This will ensure that the client traffic is evenly distributed across the Dynomite cluster. Moreover, one has also take into account the thread locking on the client side. 
 
-![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863859/ba5158a2-5af8-11e5-867d-13a8087798bf.png)
-![Latency](https://cloud.githubusercontent.com/assets/12148455/10833840/2a694682-7e52-11e5-8d48-939f11eebaf3.png)
+<!-- ![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863859/ba5158a2-5af8-11e5-867d-13a8087798bf.png) -->
+![Average Latency](https://cloud.githubusercontent.com/assets/12148455/10833840/2a694682-7e52-11e5-8d48-939f11eebaf3.png)
 
-![Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833818/0ce9be98-7e52-11e5-96b4-4c7491c01174.png)
+![Average Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833818/0ce9be98-7e52-11e5-96b4-4c7491c01174.png)
 
 
 
