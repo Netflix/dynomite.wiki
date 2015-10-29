@@ -28,6 +28,7 @@ The test was performed in a single region (us-east-1) with 3 availability zones.
 ## Linear Scale Test
 
 ![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/4562887/9853501/b7e5447e-5ab8-11e5-93c2-6d04c2375e41.png)
+
 (https://cloud.githubusercontent.com/assets/12148455/10833693/23b1f2e0-7e51-11e5-8b71-e5deb2a04a27.png)
 The throughput graphs indicate that Dynomite can scale horizontally in terms of throughput. Therefore, it can handle even more traffic by increasing the number of nodes per region.
 
