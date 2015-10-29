@@ -28,7 +28,6 @@ The test was performed in a single region (us-east-1) with 3 availability zones.
 ## Linear Scale Test
 
 ![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/12148455/10833786/d1d3817c-7e51-11e5-821b-27ef3a28d440.png)
-![Dynomite Speed With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833693/23b1f2e0-7e51-11e5-8b71-e5deb2a04a27.png)
 The throughput graphs indicate that Dynomite can scale horizontally in terms of throughput. Therefore, it can handle even more traffic by increasing the number of nodes per region.
 
 Moreover, on a per node basis with r3.2xlarge nodes, Dynomite can roughly process 33K reads OPS and around 10K write OPS concurrently from the client. This is because the traffic coming to each node is replicated in us_east_1 in 2 additional availability zones, therefore dribbling the effective throughput on a per node basis. For 1KB payload, as the graphs show the main bottleneck is the network (potentially being around 1Gbps - EC2 instances just say "high" network). Therefore, switching to 10Gbps, Dynomite can potentially provide even faster throughput. 
@@ -38,22 +37,25 @@ However, the actual provisioning formula is more complicated as it is also affec
 <!-- ![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863859/ba5158a2-5af8-11e5-867d-13a8087798bf.png) -->
 ![Average Latency](https://cloud.githubusercontent.com/assets/12148455/10833840/2a694682-7e52-11e5-8d48-939f11eebaf3.png)
 
-![Average Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833818/0ce9be98-7e52-11e5-96b4-4c7491c01174.png)
-
-
 
 The average and median latency values show that Dynomite can provide sub-millisecond latency to the client application. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency and the rest of it is a result of network latency. Finally, by Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. 
 
 <!-- ![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863861/bc9349ae-5af8-11e5-8e96-ec6377c31826.png) -->
 ![95th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833886/58dc785e-7e52-11e5-9bef-25adc25ad31a.png)
 
+![99th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833902/745ebd9e-7e52-11e5-8a90-1ad2518e25fd.png)
+
+At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 99th percentile latency, as Dynomite's node effect is <2%.
+
+![Dynomite Speed With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833693/23b1f2e0-7e51-11e5-8b71-e5deb2a04a27.png)
+
+![Average Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833818/0ce9be98-7e52-11e5-96b4-4c7491c01174.png)
+
+
 ![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833855/43765cb4-7e52-11e5-936f-5e4529dcc6f2.png)
 
 
-![99th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833902/745ebd9e-7e52-11e5-8a90-1ad2518e25fd.png)
-
 ![99th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833931/9c008bfc-7e52-11e5-81f1-56b9b89f0a0c.png)
-At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 99th percentile latency, as Dynomite's node effect is <2%.
 
 ## Conclusion
 
