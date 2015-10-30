@@ -50,10 +50,10 @@ However, the actual provisioning formula is more complicated as it is also affec
 
 The average and median latency values show that Dynomite can provide sub-millisecond latency to the client application. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency and the rest of it is a result of network latency. Finally, by Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. 
 
-<!-- ![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863861/bc9349ae-5af8-11e5-8e96-ec6377c31826.png) -->
+![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863861/bc9349ae-5af8-11e5-8e96-ec6377c31826.png) -->
 ![95th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833886/58dc785e-7e52-11e5-9bef-25adc25ad31a.png)
 
-<!-- ![99th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833902/745ebd9e-7e52-11e5-8a90-1ad2518e25fd.png) -->
+<!-- ![99th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833902/745ebd9e-7e52-11e5-8a90-1ad2518e25fd.png)
 
 At the 95th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 95th percentile latency, as Dynomite's node effect is <10%.
 
@@ -70,7 +70,7 @@ The average and median latency remains <3ms even when DC_QUORUM consistency is e
 ![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833855/43765cb4-7e52-11e5-936f-5e4529dcc6f2.png)
 The 95th percentile at the Dynomite level is less 2.5ms irregardless of the traffic sent to the cluster (linear scale), and at the client side it is below 4ms.
 
-<!-- ![99th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833931/9c008bfc-7e52-11e5-81f1-56b9b89f0a0c.png) -->
+![99th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833931/9c008bfc-7e52-11e5-81f1-56b9b89f0a0c.png)
 
 ## Conclusion
 
