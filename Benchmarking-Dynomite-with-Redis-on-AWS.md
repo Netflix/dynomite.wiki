@@ -1,10 +1,10 @@
 
 One of Dynomite's top priorities is to be able to scale a data store linearly with growing traffic demands. We have a symmetric deployment model at Netflix where Dynomite is deployed in every AWS zone and sized equally, as in same number of nodes in every zone. We want the capability to simultaneously scale Dynomite in every zone linearly as traffic grows in that region. Hence we performed some stress tests of Dynomite with Redis. From these tests we received a lot of intuition that assisted us in improving our code base.
 
-# DC_ONE Consistency:
+## DC_ONE Consistency:
 Dynomite, being rack aware provides DC_ONE consistency by default. What it means is that the co-ordinator will wait for the write to the local rack finish before acknowledging to the client, while replication to other racks and data centers happen in the background asynchronously. In case of read, the read is only fulfilled from the local rack.
 
-## Test Setup
+### Test Setup
 
 Client (workload generator) Cluster
 * Client: [Dyno Java client](https://github.com/Netflix/dyno)
@@ -28,7 +28,7 @@ Dynomite Cluster
 
 The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone. However all three nodes take client traffic and also replication traffic from peer nodes.
 
-## Linear Scale Test With DC_ONE
+### Linear Scale Test With DC_ONE
 
 ![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/12148455/10854660/567b170c-7efa-11e5-97a2-0837cb143bd6.png)
 The throughput graphs indicate that Dynomite can scale horizontally in terms of throughput. Therefore, it can handle even more traffic by increasing the number of nodes per region.
