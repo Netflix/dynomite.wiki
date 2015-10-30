@@ -25,7 +25,7 @@ Dynomite Cluster
 * % of RAM used by data store: 95% 
 
 The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone. However all three nodes take client traffic and also replication traffic from peer nodes.
-## Linear Scale Test
+## Linear Scale Test With DC_ONE
 
 ![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/12148455/10854660/567b170c-7efa-11e5-97a2-0837cb143bd6.png)
 The throughput graphs indicate that Dynomite can scale horizontally in terms of throughput. Therefore, it can handle even more traffic by increasing the number of nodes per region.
@@ -47,10 +47,15 @@ The average and median latency values show that Dynomite can provide sub-millise
 
 At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 99th percentile latency, as Dynomite's node effect is <2%.
 
+# Consistency
+
+With 0.5.4, Dynomite introduced local quorum consistency. What it means from the client's perspective is, the reads and writes are written to a quorum number of nodes synchronously in the local data center. With that in mind, Dynomite was put to test. We want to check where Dynomite stands in terms of performance with DC_QUORUM, although it is expected that the throughput and latency will not be as good as DC_ONE. This exercise also tells us on how to do capacity planning for a given work load and paves the road for the work to come.
+
+## Linear Scale Test With DC_QUORUM
+
 ![Dynomite Speed With Consistency](https://cloud.githubusercontent.com/assets/12148455/10854365/7f13846c-7ef8-11e5-8531-d6ce079af74a.png)
 
 ![Average & Median Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10853627/4b0d7262-7ef4-11e5-8d44-ca0d44dd62b4.png)
-
 
 ![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833855/43765cb4-7e52-11e5-936f-5e4529dcc6f2.png)
 
