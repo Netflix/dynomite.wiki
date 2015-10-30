@@ -1,6 +1,9 @@
 
 One of Dynomite's top priorities is to be able to scale a data store linearly with growing traffic demands. We have a symmetric deployment model at Netflix where Dynomite is deployed in every AWS zone and sized equally, as in same number of nodes in every zone. We want the capability to simultaneously scale Dynomite in every zone linearly as traffic grows in that region. Hence we performed some stress tests of Dynomite with Redis. From these tests we received a lot of intuition that assisted us in improving our code base.
 
+# DC_ONE Consistency:
+Dynomite, being rack aware provides DC_ONE consistency by default. What it means is that the co-ordinator will wait for the write to the local rack finish before acknowledging to the client, while replication to other racks and data centers happen in the background asynchronously. In case of read, the read is only fulfilled from the local rack.
+
 ## Test Setup
 
 Client (workload generator) Cluster
@@ -10,10 +13,9 @@ Client (workload generator) Cluster
 * EC2 instance type: m3.2xlarge (30GB RAM, 8 CPU cores, Network throughput: high)
 * Data size: 1024 Bytes
 * Number of readers/writes: 80:20 ratio of reader to writer threads. Varies with Dynomite cluster at 32 readers/8 writers per Dynomite Node
-* Read/Write ratio: 80/20 (the OPS was variable per test, but the ratio was kept 80/20)
+* Read/Write ratio: 80/20 (the OPS was variable per test, but the ratio was kept 80/20 and roughly about 
 * Number of Keys: 1M
 * Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
-
 
 Dynomite Cluster
 * Data store: Redis 2.8.9
@@ -25,6 +27,7 @@ Dynomite Cluster
 * % of RAM used by data store: 95% 
 
 The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone. However all three nodes take client traffic and also replication traffic from peer nodes.
+
 ## Linear Scale Test With DC_ONE
 
 ![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/12148455/10854660/567b170c-7efa-11e5-97a2-0837cb143bd6.png)
@@ -50,6 +53,8 @@ At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we s
 # Consistency
 
 With 0.5.4, Dynomite introduced local quorum consistency. What it means from the client's perspective is, the reads and writes are written to a quorum number of nodes synchronously in the local data center. With that in mind, Dynomite was put to test. We want to check where Dynomite stands in terms of performance with DC_QUORUM, although it is expected that the throughput and latency will not be as good as DC_ONE. This exercise also tells us on how to do capacity planning for a given work load and paves the road for the work to come.
+
+## Test Setup:
 
 ## Linear Scale Test With DC_QUORUM
 
