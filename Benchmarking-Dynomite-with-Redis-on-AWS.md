@@ -64,7 +64,7 @@ The test setup was similar to what we used for DC_ONE tests above except that wo
 ![Dynomite Speed With Consistency](https://cloud.githubusercontent.com/assets/12148455/10854365/7f13846c-7ef8-11e5-8531-d6ce079af74a.png)
 Looking at the graph it is clear that dynomite still scales well as the cluster nodes are increasing. Moreover Dynomite node achieves 15K IOPS per node in our setup, when the cluster spans a single region. 
 
-![Average & Median Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10853627/4b0d7262-7ef4-11e5-8d44-ca0d44dd62b4.png)
+![Average & Median Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10858999/6e728fd6-7f16-11e5-84ac-ddd39eb29ce8.png)
 The average and median latency remains <3ms even when DC_QUORUM consistency is enabled in our nodes. Evidently, the average and median latency are slightly higher than the corresponding experiments with DC_ONE. This because the latency includes one to two hops to other availability zones and the corresponding operations performed on those nodes.
 
 ![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833855/43765cb4-7e52-11e5-936f-5e4529dcc6f2.png)
