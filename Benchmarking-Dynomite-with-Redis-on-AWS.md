@@ -19,7 +19,7 @@ Client (workload generator) Cluster
 * EC2 instance type: m3.2xlarge (30GB RAM, 8 CPU cores, Network throughput: high)
 * Data size: 1024 Bytes
 * Number of readers/writes: 80:20 ratio of reader to writer threads. Varies with Dynomite cluster at 32 readers/8 writers per Dynomite Node
-* Read/Write ratio: 80/20 (the OPS was variable per test, but the ratio was kept 80/20 and roughly about 40-80K operations per dynomite node. By operation, we mean it were requests from the client and not just operations at the dynomite node. We did not use pipeline requests which will further provide better results.
+* Read/Write ratio: 80/20 (the OPS was variable per test, but the ratio was kept 80/20 and roughly about 40-80K operations per dynomite node. By operations, we mean they are requests from the client and not just operation at the dynomite node. We did not use pipeline requests which will further provide better results.
 * Number of Keys: 1M
 * Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
 
