@@ -9,8 +9,8 @@ Reads and writes are propagated synchronously only to the node in the local rack
 
 **DC_QUORUM**:
 Reads and writes are propagated synchronously to quorum number of nodes in the local data center and asynchronously to the rest. The DC_QUORUM configuration writes to the number of nodes that make up a quorum. A quorum is calculated, and then rounded down to a whole number. The operation succeeds if the read/write succeeded on a quorum number of nodes.
+
 ## DC_ONE Consistency:
-Dynomite, being rack aware provides DC_ONE consistency by default. What it means is that the co-ordinator will wait for the write to the local rack finish before acknowledging to the client, while replication to other racks and data centers happen in the background asynchronously. In case of read, the read is only fulfilled from the local rack.
 
 ### Test Setup
 
