@@ -35,7 +35,7 @@ The throughput graphs indicate that Dynomite can scale horizontally in terms of 
 
 Moreover, on a per node basis with r3.2xlarge nodes, Dynomite can roughly process 33K reads OPS and around 10K write OPS concurrently from the client. This is because the traffic coming to each node is replicated to two other availability zones, therefore dribbling the effective throughput on a per node basis. For 1KB payload, as the graphs show the main bottleneck is the network (potentially being around 1Gbps - EC2 instances just say "high" network). Therefore, switching to 10Gbps, Dynomite can potentially provide even faster throughput. 
 
-However, the actual provisioning formula is more complicated as it is also affected by the design of the client application. For example, to get full benefit of a Dynomite cluster the number of client nodes on a per availability zone at the client application must be larger than the corresponding ones on Dynomite. This will ensure that the client traffic is evenly distributed across the Dynomite cluster. Moreover, one has also take into account the thread locking on the client side and the number of connections make to each dynomite node. 
+However, the actual provisioning formula is more complicated as it is also affected by the design of the client application. For example, to get full benefit of a Dynomite cluster the number of client nodes on a per availability zone at the client application must be larger than the corresponding ones on Dynomite. This will ensure that the client traffic is evenly distributed across the Dynomite cluster. Moreover, one has also take into account the thread locking on the client side and the number of connections made to each dynomite node. 
 
 <!-- ![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863859/ba5158a2-5af8-11e5-867d-13a8087798bf.png) -->
 ![Average & Median Latency](https://cloud.githubusercontent.com/assets/12148455/10853789/35fbfdca-7ef5-11e5-970b-22caad4a807b.png)
@@ -66,7 +66,7 @@ Looking at the graph it is clear that dynomite still scales well as the cluster 
 Compared to DC_ONE, the average and median latency increased here which was expected. The latency now includes a hop to two other availability nodes and operations on the nodes.
 
 ![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833855/43765cb4-7e52-11e5-936f-5e4529dcc6f2.png)
-The 95th percentile at the client side is still below 4ms which is very good. However the contribution of Dynomite to this latency increased significantly compared to DC_ONE.
+The 95th percentile at the client side is still below 4ms which is very good. However the contribution of Dynomite to this latency increased compared to DC_ONE.
 
 <!-- ![99th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833931/9c008bfc-7e52-11e5-81f1-56b9b89f0a0c.png) -->
 
