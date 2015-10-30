@@ -1,6 +1,14 @@
 
 One of Dynomite's top priorities is to be able to scale a data store linearly with growing traffic demands. We have a symmetric deployment model at Netflix where Dynomite is deployed in every AWS zone and sized equally, as in same number of nodes in every zone. We want the capability to simultaneously scale Dynomite in every zone linearly as traffic grows in that region. Hence we performed some stress tests of Dynomite with Redis. From these tests we received a lot of intuition that assisted us in improving our code base and sizing properly our clusters for Netflix production applications.
 
+# Dynomite Consistency
+Dynomite extends eventual consistency to tunable consistency in the local region. The consistency level specifies how many replicas must respond to a write/read request before returning data to the client application. Read and write consistency can be configured to manage availability versus data accuracy. Consistency can be configured for read or write operations separately (cluster-wide). There are two configurations.
+
+**DC_ONE**:
+Reads and writes are propagated synchronously only to the node in the local rack (Availability Zone) and asynchronously replicated to other Racks and regions.
+
+**DC_QUORUM**:
+Reads and writes are propagated synchronously to quorum number of nodes in the local data center and asynchronously to the rest. The DC_QUORUM configuration writes to the number of nodes that make up a quorum. A quorum is calculated, and then rounded down to a whole number. The operation succeeds if the read/write succeeded on a quorum number of nodes.
 ## DC_ONE Consistency:
 Dynomite, being rack aware provides DC_ONE consistency by default. What it means is that the co-ordinator will wait for the write to the local rack finish before acknowledging to the client, while replication to other racks and data centers happen in the background asynchronously. In case of read, the read is only fulfilled from the local rack.
 
