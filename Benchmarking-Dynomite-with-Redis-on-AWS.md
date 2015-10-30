@@ -44,16 +44,16 @@ Moreover, on a per node basis with r3.2xlarge nodes, Dynomite can roughly proces
 
 However, the actual provisioning formula is more complicated as it is also affected by the design of the client application. For example, to get full benefit of a Dynomite cluster the number of client nodes on a per availability zone at the client application must be larger than the corresponding ones on Dynomite. This will ensure that the client traffic is evenly distributed across the Dynomite cluster. Moreover, one has also take into account the thread locking on the client side and the number of connections made to each dynomite node. 
 
-<!-- ![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863859/ba5158a2-5af8-11e5-867d-13a8087798bf.png) -->
+<!-- ![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863859/ba5158a2-5af8-11e5-867d-13a8087798bf.png)
 ![Average & Median Latency](https://cloud.githubusercontent.com/assets/12148455/10853789/35fbfdca-7ef5-11e5-970b-22caad4a807b.png)
 
 
 The average and median latency values show that Dynomite can provide sub-millisecond latency to the client application. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency and the rest of it is a result of network latency. Finally, by Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. 
 
-![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863861/bc9349ae-5af8-11e5-8e96-ec6377c31826.png) -->
+![Dynomite 99th percentile latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863861/bc9349ae-5af8-11e5-8e96-ec6377c31826.png)
 ![95th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833886/58dc785e-7e52-11e5-9bef-25adc25ad31a.png)
 
-<!-- ![99th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833902/745ebd9e-7e52-11e5-8a90-1ad2518e25fd.png)
+![99th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833902/745ebd9e-7e52-11e5-8a90-1ad2518e25fd.png)
 
 At the 95th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 95th percentile latency, as Dynomite's node effect is <10%.
 
