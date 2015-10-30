@@ -53,7 +53,7 @@ The average and median latency values show that Dynomite can provide sub-millise
 
 ![99th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833902/745ebd9e-7e52-11e5-8a90-1ad2518e25fd.png)
 
-At the 95th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 95th percentile latency, as Dynomite's node effect is <10%.
+At the 95th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 95th percentile latency, as Dynomite's node effect is <10%. It is more evident from the 99th percentile graph where the latency for Dynomite pretty much remains then same while the client side increases indicating the flaky nature of aws.
 
 
 ## Linear Scale Test With DC_QUORUM
