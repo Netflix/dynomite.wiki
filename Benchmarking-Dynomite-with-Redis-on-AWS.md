@@ -35,7 +35,7 @@ Moreover, on a per node basis with r3.2xlarge nodes, Dynomite can roughly proces
 However, the actual provisioning formula is more complicated as it is also affected by the design of the client application. For example, to get full benefit of a Dynomite cluster the number of client nodes on a per availability zone at the client application must be larger than the corresponding ones on Dynomite. This will ensure that the client traffic is evenly distributed across the Dynomite cluster. Moreover, one has also take into account the thread locking on the client side. 
 
 <!-- ![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863859/ba5158a2-5af8-11e5-867d-13a8087798bf.png) -->
-![Average Latency](https://cloud.githubusercontent.com/assets/12148455/10833840/2a694682-7e52-11e5-8d48-939f11eebaf3.png)
+![Average & Median Latency](https://cloud.githubusercontent.com/assets/12148455/10853789/35fbfdca-7ef5-11e5-970b-22caad4a807b.png)
 
 
 The average and median latency values show that Dynomite can provide sub-millisecond latency to the client application. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency and the rest of it is a result of network latency. Finally, by Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. 
@@ -47,9 +47,9 @@ The average and median latency values show that Dynomite can provide sub-millise
 
 At the 99th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 99th percentile latency, as Dynomite's node effect is <2%.
 
-![Dynomite Speed With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833693/23b1f2e0-7e51-11e5-8b71-e5deb2a04a27.png)
+![Dynomite Speed With Consistency](https://cloud.githubusercontent.com/assets/12148455/10854365/7f13846c-7ef8-11e5-8531-d6ce079af74a.png)
 
-![Average Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833818/0ce9be98-7e52-11e5-96b4-4c7491c01174.png)
+![Average & Median Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10853627/4b0d7262-7ef4-11e5-8d44-ca0d44dd62b4.png)
 
 
 ![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833855/43765cb4-7e52-11e5-936f-5e4529dcc6f2.png)
