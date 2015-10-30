@@ -27,7 +27,7 @@ Dynomite Cluster
 The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone.
 ## Linear Scale Test
 
-![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/12148455/10833786/d1d3817c-7e51-11e5-821b-27ef3a28d440.png)
+![Dynomite speed under different workloads](https://cloud.githubusercontent.com/assets/12148455/10854660/567b170c-7efa-11e5-97a2-0837cb143bd6.png)
 The throughput graphs indicate that Dynomite can scale horizontally in terms of throughput. Therefore, it can handle even more traffic by increasing the number of nodes per region.
 
 Moreover, on a per node basis with r3.2xlarge nodes, Dynomite can roughly process 33K reads OPS and around 10K write OPS concurrently from the client. This is because the traffic coming to each node is replicated in us_east_1 in 2 additional availability zones, therefore dribbling the effective throughput on a per node basis. For 1KB payload, as the graphs show the main bottleneck is the network (potentially being around 1Gbps - EC2 instances just say "high" network). Therefore, switching to 10Gbps, Dynomite can potentially provide even faster throughput. 
