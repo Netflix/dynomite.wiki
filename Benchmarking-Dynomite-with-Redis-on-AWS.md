@@ -70,7 +70,7 @@ The average and median latency remains <3ms even when DC_QUORUM consistency is e
 ![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10859023/a3ce6f24-7f16-11e5-8c33-47cf0a01c691.png)
 The 95th percentile at the Dynomite level is less 2.5ms irregardless of the traffic sent to the cluster (linear scale), and at the client side it is below 4ms.
 
-![99th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833931/9c008bfc-7e52-11e5-81f1-56b9b89f0a0c.png)
+![99th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10859046/d6081e7c-7f16-11e5-8686-359218d24db4.png)
 
 ## Conclusion
 
