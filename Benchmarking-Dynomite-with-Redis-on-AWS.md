@@ -6,7 +6,7 @@ Dynomite, being rack aware provides DC_ONE consistency by default. What it means
 
 ### Test Setup
 
-Client (workload generator) Cluster
+####Client (workload generator) Cluster
 * Client: [Dyno Java client](https://github.com/Netflix/dyno)
 * Number of nodes: 24
 * Region: us-east-1
