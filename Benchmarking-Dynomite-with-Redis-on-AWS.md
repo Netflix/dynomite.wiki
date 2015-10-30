@@ -67,7 +67,7 @@ Looking at the graph it is clear that dynomite still scales well as the cluster 
 ![Average & Median Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10858999/6e728fd6-7f16-11e5-84ac-ddd39eb29ce8.png)
 The average and median latency remains <3ms even when DC_QUORUM consistency is enabled in our nodes. Evidently, the average and median latency are slightly higher than the corresponding experiments with DC_ONE. This because the latency includes one to two hops to other availability zones and the corresponding operations performed on those nodes.
 
-![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833855/43765cb4-7e52-11e5-936f-5e4529dcc6f2.png)
+![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10859023/a3ce6f24-7f16-11e5-8c33-47cf0a01c691.png)
 The 95th percentile at the Dynomite level is less 2.5ms irregardless of the traffic sent to the cluster (linear scale), and at the client side it is below 4ms.
 
 ![99th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833931/9c008bfc-7e52-11e5-81f1-56b9b89f0a0c.png)
