@@ -10,9 +10,7 @@ Reads and writes are propagated synchronously only to the node in the local rack
 **DC_QUORUM**:
 Reads and writes are propagated synchronously to quorum number of nodes in the local data center and asynchronously to the rest. The DC_QUORUM configuration writes to the number of nodes that make up a quorum. A quorum is calculated, and then rounded down to a whole number. The operation succeeds if the read/write succeeded on a quorum number of nodes.
 
-## DC_ONE Consistency:
-
-### Test Setup
+## Test Setup
 
 Client (workload generator) Cluster
 * Client: [Dyno Java client](https://github.com/Netflix/dyno)
@@ -35,6 +33,9 @@ Dynomite Cluster
 * % of RAM used by data store: 95% 
 
 The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone. However all three nodes take client traffic as well as replication traffic from peer nodes.
+## DC_ONE Consistency:
+
+
 
 ### Linear Scale Test With DC_ONE
 
