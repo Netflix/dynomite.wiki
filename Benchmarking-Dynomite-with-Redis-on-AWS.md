@@ -46,7 +46,6 @@ However, the actual provisioning formula is more complicated as it is also affec
 
 ![Average & Median Latency](https://cloud.githubusercontent.com/assets/12148455/10853789/35fbfdca-7ef5-11e5-970b-22caad4a807b.png)
 
-
 The average and median latency values show that Dynomite can provide sub-millisecond latency to the client application. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency and the rest of it is a result of network latency. Finally, by Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. 
 
 ![95th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833886/58dc785e-7e52-11e5-9bef-25adc25ad31a.png)
@@ -64,12 +63,14 @@ The test setup was similar to what we used for DC_ONE tests above except that wo
 Looking at the graph it is clear that dynomite still scales well as the cluster nodes are increasing. Moreover Dynomite node achieves 15K IOPS per node in our setup, when the cluster spans a single region. 
 
 ![Average & Median Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10858999/6e728fd6-7f16-11e5-84ac-ddd39eb29ce8.png)
+
 The average and median latency remains <3ms even when DC_QUORUM consistency is enabled in our nodes. Evidently, the average and median latency are slightly higher than the corresponding experiments with DC_ONE. This because the latency includes one to two hops to other availability zones and the corresponding operations performed on those nodes.
 
 ![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10859023/a3ce6f24-7f16-11e5-8c33-47cf0a01c691.png)
 The 95th percentile at the Dynomite level is less 2.5ms irregardless of the traffic sent to the cluster (linear scale), and at the client side it is below 4ms.
 
 ![99th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10859046/d6081e7c-7f16-11e5-8686-359218d24db4.png)
+
 At the 99th Percentile with DC_QUORUM enabled, Dynomite produces less than 4ms of latency. When considering the network from the cluster to the client, the latency remains well below 10ms opening the door for a number of applications that require consistency with low latency across the board of percentiles.
 
 ## Conclusion
