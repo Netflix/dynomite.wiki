@@ -13,7 +13,7 @@ Client (workload generator) Cluster
 * EC2 instance type: m3.2xlarge (30GB RAM, 8 CPU cores, Network throughput: high)
 * Data size: 1024 Bytes
 * Number of readers/writes: 80:20 ratio of reader to writer threads. Varies with Dynomite cluster at 32 readers/8 writers per Dynomite Node
-* Read/Write ratio: 80/20 (the OPS was variable per test, but the ratio was kept 80/20 and roughly about 
+* Read/Write ratio: 80/20 (the OPS was variable per test, but the ratio was kept 80/20 and roughly about 40-80K operations per dynomite node. By operation, we mean it were requests from the client and not just operations at the dynomite node. We did not use pipeline requests.
 * Number of Keys: 1M
 * Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
 
@@ -48,7 +48,7 @@ The average and median latency values show that Dynomite can provide sub-millise
 
 <!-- ![99th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833902/745ebd9e-7e52-11e5-8a90-1ad2518e25fd.png) -->
 
-At the 95th percentile Dynomite's latency is 0.2ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 95th percentile latency, as Dynomite's node effect is <10%.
+At the 95th percentile Dynomite's latency is 0.4ms and does not increase as we scale the cluster up/down. More specifically, the network is the major reason for the 95th percentile latency, as Dynomite's node effect is <10%.
 
 # Consistency
 
@@ -60,11 +60,13 @@ The test setup was similar to what we used for DC_ONE tests above except that wo
 ## Linear Scale Test With DC_QUORUM
 
 ![Dynomite Speed With Consistency](https://cloud.githubusercontent.com/assets/12148455/10854365/7f13846c-7ef8-11e5-8531-d6ce079af74a.png)
+Looking at the graph it is clear that dynomite still scales well as the cluster nodes are increased. Moreover it is observed that a dynomite node maxes out at about 15K IOPS per node in our setup when the cluster spans a single region. This is a good indicator to help in capacity planning of the Dynomite deployments.
 
 ![Average & Median Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10853627/4b0d7262-7ef4-11e5-8d44-ca0d44dd62b4.png)
+Compared to DC_ONE, the average and median latency increased here which was expected. The latency now includes a hop to two other availability nodes and operations on the nodes.
 
 ![95th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833855/43765cb4-7e52-11e5-936f-5e4529dcc6f2.png)
-
+The 95th percentile at the client side is still below 4ms which is very good. However the contribution of Dynomite to this latency increased significantly compared to DC_ONE.
 
 <!-- ![99th Percentile Latency With Consistency](https://cloud.githubusercontent.com/assets/12148455/10833931/9c008bfc-7e52-11e5-81f1-56b9b89f0a0c.png) -->
 
