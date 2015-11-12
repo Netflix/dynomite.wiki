@@ -73,6 +73,10 @@ The 95th percentile at the Dynomite level is less 2.5ms regardless of the traffi
 
 At the 99th Percentile with DC_QUORUM enabled, Dynomite produces less than 4ms of latency. When considering the network from the cluster to the client, the latency remains well below 10ms opening the door for a number of applications that require consistency with low latency across the board of percentiles.
 
+## Pipelining
+![Dynomite Pipleline Throughput with Consistency](https://cloud.githubusercontent.com/assets/12148455/11126550/4c452e06-8924-11e5-9267-75231416efd8.png)
+
+![Dynomite Pipleline Throughput without Consistency](https://cloud.githubusercontent.com/assets/12148455/11126586/6c1da0b4-8924-11e5-8661-7912b74385c9.png)
 ## Conclusion
 
 This test was performed in order to give us some more insights about Dynomite, Redis, and how to size our clusters. Hence, we deliberately stayed with nodes that are most commonly used in production cluster. Probably one can achieve better results with better nodes (vertical vs horizontal scaling) or fewer availability zones. For example, in our experiment we used 3 availability zones in us-east-1, which is a common deployment in most production clusters at Netflix. Decreasing the availability zones in a region can result in fewer traffic across availability zones, therefore more bandwidth being availability for the client connections. Similarly, adding beefier nodes (especially with 10Gbps network) can further increase the throughput. However, this will increase the cost of each EC2 instance in the deployment. Therefore, Dynomite gives the option to balance between cost and type of scaling. One final observation is that AWS tends to throttle throughput if the benchmark application is running for a long time.
