@@ -37,7 +37,7 @@ Dynomite Cluster
 * Platform: EC2-Classic
 * % of RAM used by data store: 95% 
 
-The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone. However all three nodes take client traffic as well as replication traffic from peer nodes.
+The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone. However all three nodes take client traffic as well as replication traffic from peer nodes. Our results were captured using [Atlas](https://github.com/Netflix/atlas)
 
 
 ## Linear Scale Test with DC_ONE
