@@ -4,7 +4,7 @@
   * [[Replication]] 
   * [[Consistency]]
 * [[Performance]]
-  * [[Performance]]
+  * [[Basic benchmarking]]
   * [[Benchmarking Dynomite with Redis on AWS]]
 * [Getting Started](Getting+Started)
   * [Setup and Installation](Getting+Started#setup-and-installation) 
