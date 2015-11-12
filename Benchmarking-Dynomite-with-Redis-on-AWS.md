@@ -17,7 +17,7 @@ Client (workload generator) Cluster
 * Number of nodes: 24
 * Region: us-east-1
 * EC2 instance type: m3.2xlarge (30GB RAM, 8 CPU cores, Network throughput: high)
-* EC2-Classic
+* Platform: EC2-Classic
 * Data size: 1024 Bytes
 * Number of Keys: 1M
 * Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
@@ -35,7 +35,6 @@ Dynomite Cluster
 * Region: us-east-1
 * EC2 instance type: r3.2xlarge (61GB RAM, 8 CPU cores, Network throughput: high)
 * Platform: EC2-Classic
-* Consistency: disabled (DC_ONE)
 * % of RAM used by data store: 95% 
 
 The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone. However all three nodes take client traffic as well as replication traffic from peer nodes.
