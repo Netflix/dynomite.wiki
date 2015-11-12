@@ -50,7 +50,7 @@ The actual provisioning formula is also affected by the design of the client app
 
 ![Average & Median Latency](https://cloud.githubusercontent.com/assets/12148455/10853789/35fbfdca-7ef5-11e5-970b-22caad4a807b.png)
 
-The average and median latency values show that Dynomite can provide sub-millisecond latency to the client application. More specifically, Dynomite does not add any extra latency as it scales to higher number of nodes, and therefore throughput. Overall, the Dynomite node adds around 20% of the average latency and the rest of it is a result of network latency. Finally, by Dynomite node we refer to the node that contains both Dynomite and Redis. Hence for the above results we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. 
+For the above results, we refer to the Dynomite node, as the node that contains the Dynomite layer and Redis.  Hence we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. The average and median latency values show that Dynomite can provide sub-millisecond latency to the client application. More specifically, Dynomite does not add an extra latency as it scales to higher number of nodes, and therefore higher throughput. Overall, the Dynomite node adds around 20% of the average latency, and the rest of it is a result of the network latency. 
 
 ![95th Percentile Latency](https://cloud.githubusercontent.com/assets/12148455/10833886/58dc785e-7e52-11e5-9bef-25adc25ad31a.png)
 
