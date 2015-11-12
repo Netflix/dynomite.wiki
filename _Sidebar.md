@@ -3,6 +3,7 @@
   * [[Topology]]  
   * [[Replication]] 
   * [[Consistency]]
+* [[Performance]]
   * [[Performance]]
 * [Getting Started](Getting+Started)
   * [Setup and Installation](Getting+Started#setup-and-installation) 
