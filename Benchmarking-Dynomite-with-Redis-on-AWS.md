@@ -20,10 +20,12 @@ Client (workload generator) Cluster
 * Data size: 1024 Bytes
 * Number of Keys: 1M
 * Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
-<!-- * Number of readers/writes: 80:20 ratio of reader to writer threads. Varies with Dynomite cluster at 32 readers/8 writers per Dynomite Node -->
 * Read/Write ratio: 80/20 (the OPS was variable per test, but the ratio was kept 80/20)
 
+<!-- Number of readers/writes: 80:20 ratio of reader to writer threads. Varies with Dynomite cluster at 32 readers/8 writers per Dynomite Node 
+
 The load was roughly about 40-80K operations per Dynomite node. By operations, we mean requests from the client. We performed two set of tests, one with Redis client pipeline enabled and one disabled.
+-->
 
 Dynomite Cluster
 * Data store: Redis 2.8.9
