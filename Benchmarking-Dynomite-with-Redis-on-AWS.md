@@ -17,7 +17,7 @@ Client (workload generator) Cluster
 * Number of nodes: 24
 * Region: us-east-1
 * EC2 instance type: m3.2xlarge (30GB RAM, 8 CPU cores, Network throughput: high)
-* EC2-Classic
+* Platform: EC2-Classic
 * Data size: 1024 Bytes
 * Number of Keys: 1M
 * Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
