@@ -74,9 +74,8 @@ The 95th percentile at the Dynomite level is less 2.5ms regardless of the traffi
 At the 99th Percentile with DC_QUORUM enabled, Dynomite produces less than 4ms of latency. When considering the network from the cluster to the client, the latency remains well below 10ms opening the door for a number of applications that require consistency with low latency across the board of percentiles.
 
 ## Pipelining
-Pipelining is client side batching where the client keeps sending next requests without waiting for a response from a previous request and later reads response for all of them. This way, the back and forth communication is reduced and provides a higher overall throughput.
+Pipelining is client side batching where the client keeps sending next requests without waiting for a response from a previous request and later reads response for the whole batch. This way, the back and forth communication is reduced and provides a higher overall throughput.
 We performed experiments with the above setups where the client pappy cluster pipelined randomly between 3 and 10 operations in one pipeline request. It was observed that in both DC_ONE and DC_QUORUM, we achieved about 20-50% more throughput. Latency is really a factor of how many requests are clubbed into one pipeline request so it will vary and will be higher than non pipeline requests.
-
 
 ![Dynomite Pipeline Throughput with Consistency](https://cloud.githubusercontent.com/assets/12148455/11126550/4c452e06-8924-11e5-9267-75231416efd8.png)
 
