@@ -29,7 +29,7 @@ The load was roughly about 40-80K operations per Dynomite node. By operations, w
 -->
 
 Dynomite Cluster
-* Data store: Redis 2.8.9
+* Data store: [Redis](http://redis.io/) 2.8.9
 * Operating system: Ubuntu 14.04.2 LTS
 * Number of nodes: 3-48 (doubling every time)
 * Region: us-east-1
