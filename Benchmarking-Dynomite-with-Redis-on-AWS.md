@@ -93,9 +93,9 @@ At the 99th Percentile with DC_QUORUM enabled, Dynomite produces less than 4ms o
 
 ![Dynomite Pipeline Throughput With DC_QUORUM](https://cloud.githubusercontent.com/assets/12148455/11127511/84eee012-8929-11e5-8122-60f25b2db21c.png)
 
-For comparison reason, we showcase both the non-pipelining and pipelining results. Evidently, pipelining increases the throughput by 20-50%. 
+For comparison reason, we showcase both the non-pipelining and pipelining results. Evidently, pipelining increases the throughput by 20-50%. For a small Dynomite cluster the improvement is larger, but as Dynomite horizontally scales the benefit of pipeline decreases.
 
-It was observed that in both DC_ONE and DC_QUORUM, we achieved about 20-50% more throughput. Latency is really a factor of how many requests are clubbed into one pipeline request so it will vary and will be higher than non pipeline requests.
+Latency is really a factor of how many requests are clubbed into one pipeline request so it will vary and will be higher than non pipeline requests.
 
 ## Conclusion
 
