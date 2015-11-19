@@ -6,5 +6,5 @@ Dynomite supports 2 methods to maintain a node's membership status:
 
 ## 2-Gossip
   Gossip is disabled by default and can be turned on by providing "-g" flag on the command line.
-  Each node maintains a data structure on the rest of the cluster topology and periodically pick a random node to spread out its data. 
+  Each node maintains a data structure on the rest of the cluster topology and periodically pick a random node to spread out its data.  Note that in using this you still need to provide a seed list for each node.
   https://www.cs.cornell.edu/~asdas/research/dsn02-swim.pdf
