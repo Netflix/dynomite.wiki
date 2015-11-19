@@ -3,6 +3,7 @@
   * [[Topology]]  
   * [[Replication]] 
   * [[Consistency]]
+  * [[Membership protocols]]
 * [[Performance]]
   * [[Basic benchmarking]]
   * [[Benchmarking Dynomite with Redis on AWS]]
