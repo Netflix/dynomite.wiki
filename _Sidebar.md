@@ -10,5 +10,6 @@
 * [Getting Started](Getting+Started)
   * [Setup and Installation](Getting+Started#setup-and-installation) 
   * [[Configuration]] 
+* [[How to contribute]]
 * [[FAQ]]   
 
