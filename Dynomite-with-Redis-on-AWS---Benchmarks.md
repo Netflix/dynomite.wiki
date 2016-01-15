@@ -103,7 +103,12 @@ Latency is really a factor of how many requests are clubbed into one pipeline re
 
 ## Conclusion
 
-This test was performed in order to give us some more insights about Dynomite, Redis, and how to size our clusters. Hence, we deliberately stayed with nodes that are most commonly used in production cluster. Probably one can achieve better results with better nodes (vertical vs horizontal scaling) or fewer availability zones. For example, in our experiment we used 3 availability zones in us-east-1, which is a common deployment in most production clusters at Netflix. Decreasing the availability zones in a region can result in fewer traffic across availability zones, therefore more bandwidth being availability for the client connections. Similarly, adding beefier nodes (especially with enhanced Networking on Linux Instances in a VPC) can further increase the throughput. However, this will increase the cost of each EC2 instance in the deployment. Therefore, Dynomite gives the option to balance between cost and type of scaling.
+We performed the tests to get some more insights about Dynomite using Redis at the data store layer, and how to size our clusters. We could have achieved better results with better instance types both at the client and Dyomite server cluster. For example, adding Dynomite nodes with better network capacity (especially the ones supporting enhanced Networking on Linux Instances in a VPC) could further increase the performance of our clusters.
+Another way to improve the performance is by using fewer availability zones. In that case,  Dynomite would replicate the data in one more availability zone instead of two more, hence more bandwidth would have been available to client connections. In our experiment we used 3 availability zones in us-west-2, which is a common deployment in most production clusters at Netflix. 
+
+In summary, our benchmarks were based on instance types and deployments that are common at Netflix and Dynomite. We presented results that indicate that DC_QUORUM provides better read and write guarantees to the client but with higher latencies and lower throughput. We also showcased how a client can configure Redis Pipeline and benefit from request batching.
+
+We briefly mentioned the availability of higher consistency in this article. In the next article we'll dive deeper into how we implemented higher consistency and how we handle anti-entropy.
 
 
 <!-- ![Dynomite average latency under different workloads](https://cloud.githubusercontent.com/assets/4562887/9863859/ba5158a2-5af8-11e5-867d-13a8087798bf.png) 
