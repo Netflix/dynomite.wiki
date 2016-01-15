@@ -6,7 +6,7 @@
   * [[Membership protocols]]
 * [[Performance]]
   * [[Basic benchmarking]]
-  * [[Benchmarking Dynomite with Redis on AWS]]
+  * [[Dynomite with Redis on AWS - Benchmarks]]
 * [Getting Started](Getting+Started)
   * [Setup and Installation](Getting+Started#setup-and-installation) 
   * [[Configuration]] 
