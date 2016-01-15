@@ -1,5 +1,5 @@
-
-One of Dynomite's top priorities is to be able to scale a data store linearly with growing traffic demands. We have a symmetric deployment model at Netflix where [Dynomite](https://github.com/Netflix/dynomite) is deployed in every AWS zone and sized equally, as in same number of nodes in every zone. Dynomite is built for [Active-Active Multi-Regional Resiliency](http://techblog.netflix.com/2013/12/active-active-for-multi-regional.html). At the same time, we want the capability to simultaneously scale Dynomite in every zone linearly as traffic grows in that region. Hence we performed some stress tests of Dynomite with Redis. From these tests we received a lot of intuition that assisted us in improving Dynomite, in identifying parts that we want to improve, and in sizing properly our clusters for Netflix production applications. 
+About a year ago the Cloud Database Engineering (CDE) team published a post [Introducing Dynomite](http://techblog.netflix.com/2014/11/introducing-dynomite.html). Dynomite is a proxy layer that provides sharding and replication and can turn existing non-distributed datastores into a fully distributed system with multi-region replication. One of its core features is the ability to scale a data store linearly to meet rapidly increasing traffic demands. Dynomite also provides high availability, and was designed and built to support [Active-Active Multi-Regional Resiliency](http://techblog.netflix.com/2013/12/active-active-for-multi-regional.html). 
+Dynomite, with [Redis](http://redis.io/) is now utilized as a production system within Netflix. This post is the first part of a series that pragmatically examines Dynomite's use cases and features. In this post, we will show performance results using Amazon Web Services (AWS) with and without the recently added consistency feature. 
 
 ## Dynomite Consistency
 Dynomite extends eventual consistency to [tunable consistency](https://github.com/Netflix/dynomite/wiki/Consistency) in the local region. The consistency level specifies how many replicas must respond to a write/read request before returning data to the client application. Read and write consistency can be configured to manage availability versus data accuracy. Consistency can be configured for read or write operations separately (cluster-wide). There are two configurations:
@@ -11,33 +11,37 @@ Reads and writes are propagated synchronously only to the node in the local rack
 Reads and writes are propagated synchronously to quorum number of nodes in the local data center and asynchronously to the rest. The DC_QUORUM configuration writes to the number of nodes that make up a quorum. A quorum is calculated, and then rounded up to a whole number. The operation succeeds if the read/write succeeded on a quorum number of nodes.
 
 ## Test Setup
+For the workload generator, we used an internal Netflix tool called Pappy. Pappy is well integrated with other Netflix OSS services such as (Archaius for fast properties, Servo for metrics, and Eureka for discovery). However, any other other distributed load generator with Redis client plugin can be used to replicate the results. Pappy has support for modules, and one of them is Dyno Java client.
+
+Dyno client uses topology aware load balancing (Token Aware) to directly connect to a Dynomite coordinator node that is the owner of the specified data. Dyno also uses zone awareness to send traffic to Dynomite nodes in the local ASG. To get full benefit of a Dynomite cluster a) the Dyno client cluster should be deployed across all ASGs, so all nodes can receive client traffic, and b) the number of client application nodes per ASG must be larger than the corresponding number of Dynomite nodes in the respective ASG so that the cumulative network capacity of the client cluster is at least equal to the corresponding one at the Dynomite layer. 
+
+Dyno also uses connection pooling for persistent connections to reduce the connection churn to the Dynomite nodes. However, in performance benchmarks tuning Dyno can tricky as the workload generator make become the bottleneck due to thread contention. In our benchmark, we observed the delay metrics to pick up a connection from the connection pool that Dyno exposes.
 
 Client (workload generator) Cluster
-* Client: [Dyno Java client](https://github.com/Netflix/dyno)
-* Number of nodes: 24
-* Region: us-east-1
+* Client: Dyno Java client, using default configuration (token aware + zone aware) 
+* Number of nodes: Equal to the number of Dynomite nodes in each experiment.
+* Region: us-west-2 (us-west-2a, us-west-2b and us-west-2c)
 * EC2 instance type: m3.2xlarge (30GB RAM, 8 CPU cores, Network throughput: high)
 * Platform: EC2-Classic
 * Data size: 1024 Bytes
-* Number of Keys: 1M
-* Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api. 
-* Read/Write ratio: 80/20 (the OPS was variable per test, but the ratio was kept 80/20)
-* Number of readers/writes: 80:20 ratio of reader to writer threads. Varies with Dynomite cluster at 32 readers/8 writers per Dynomite Node 
+* Number of Keys: 1M random keys
+* Demo application used a simple workload of just key value pairs for read and writes i.e the Redis GET and SET api.
+* Read/Write ratio: 80:20 (the OPS was variable per test, but the ratio was kept 80:20)
+Number of readers/writers: 80:20 ratio of reader to writer threads. 32 readers/8 writers  per Dynomite Node. We performed some experiments varying the number of readers and writers and found that in the context of our experiments, 32 readers and 8 writes per dynomite node gave the best throughput latency tradeoff.
 
-<!--
-The load was roughly about 40-80K operations per Dynomite node. By operations, we mean requests from the client. We performed two set of tests, one with Redis client pipeline enabled and one disabled.
--->
 
 Dynomite Cluster
-* Data store: [Redis](http://redis.io/) 2.8.9
+* Dynomite: Dynomite 0.5.6
+* Data store: Redis 2.8.9
 * Operating system: Ubuntu 14.04.2 LTS
 * Number of nodes: 3-48 (doubling every time)
-* Region: us-east-1
+* Region: us-west-2 (us-west-2a, us-west-2b and us-west-2c)
 * EC2 instance type: r3.2xlarge (61GB RAM, 8 CPU cores, Network throughput: high)
 * Platform: EC2-Classic
-* % of RAM used by data store: 95% 
 
-The test was performed in a single region (us-east-1) with 3 availability zones. For example, a Dynomite cluster of 3 nodes means that there was 1 node per availability zone. However all three nodes take client traffic as well as replication traffic from peer nodes. Our results were captured using [Atlas](https://github.com/Netflix/atlas).
+The test was performed in a single region with 3 availability zones. Note that replicating to two other availability zones is not a requirement for Dynomite, but rather a deployment choice for high availability at Netflix. A Dynomite cluster of 3 nodes means that there was 1 node per availability zone. However all three nodes take client traffic as well as replication traffic from peer nodes. Our results were captured using [Atlas](https://github.com/Netflix/atlas). Each experiment was run 3 times, and our results are averaged over based on average of these times. Each run lasted 3h.
+
+For the our benchmarks, we refer to the Dynomite node, as the node that contains the Dynomite layer and Redis. Hence we do not distinguish on whether Dynomite layer or Redis contributes to the average latency. 
 
 
 ## Linear Scale Test with DC_ONE
