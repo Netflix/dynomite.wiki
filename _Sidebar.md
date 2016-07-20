@@ -12,5 +12,6 @@
   * [[Configuration]] 
   * [[Debugging]]
 * [[How to contribute]]
+* [[Presentations and Reading Material]]
 * [[FAQ]]   
 
