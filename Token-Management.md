@@ -1,0 +1,1 @@
+To create tokens you can use this script to generate [YAMLS](https://github.com/Netflix/dynomite/blob/dev/scripts/dynomite/generate_yamls.py)
