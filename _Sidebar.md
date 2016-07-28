@@ -4,6 +4,7 @@
   * [[Replication]] 
   * [[Consistency]]
   * [[Membership protocols]]
+  * [[Tokens]]
 * [[Performance]]
   * [[Basic benchmarking]]
   * [[Dynomite with Redis on AWS - Benchmarks]]
