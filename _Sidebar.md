@@ -12,6 +12,7 @@
   * [[Configuration]] 
   * [[Debugging]]
   * [[REST]]
+  * [[Dynomite Ecosystem]]
 * [[How to contribute]]
 * [[Videos and Presentations]]
 * [[FAQ]]   
