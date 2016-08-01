@@ -4,8 +4,8 @@ Dynomite provides some functionalities through REST calls in the admin port `$ c
 * `help`
 * `ping`
 * `describe`
-* `loglevelup`
-* `logleveldown`
+* `loglevelup`: increase the log level. More info in [Debugging](https://github.com/Netflix/dynomite/wiki/Debugging)
+* `logleveldown`: decrease the log level. More info in [Debugging](https://github.com/Netflix/dynomite/wiki/Debugging)
 * `historeset`
 * `cluster_describe`
 * `get_consistency`: get the consistency level
