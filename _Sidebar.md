@@ -11,6 +11,7 @@
   * [Setup and Installation](Getting+Started#setup-and-installation) 
   * [[Configuration]] 
   * [[Debugging]]
+  * [[REST]]
 * [[How to contribute]]
 * [[Videos and Presentations]]
 * [[FAQ]]   
