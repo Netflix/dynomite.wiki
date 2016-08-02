@@ -5,7 +5,10 @@ Reads and writes are propagated synchronously only to the node in the local rack
 
 
 **DC_QUORUM**:
-Reads and writes are propagated synchronously to quorum number of nodes in the local data center and asynchronously to the rest. The DC_QUORUM configuration writes to the number of nodes that make up a quorum. A quorum is calculated, and then rounded down to a whole number. The operation succeeds if the read/write succeeded on a quorum number of nodes.
+Reads and writes are propagated synchronously to quorum number of nodes in the local data center and asynchronously to the rest. The DC_QUORUM configuration writes to the number of nodes that make up a quorum. A quorum is calculated, and then rounded down to a whole number. If all responses are different the local on is returned.
+
+**DC_SAFE_QUORUM**:
+Similarly to DC_QUORUM, but the operation succeeds *only* if the read/write succeeded on a quorum number of nodes.
 
 ## Configuration
 
