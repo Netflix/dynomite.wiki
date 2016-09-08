@@ -28,6 +28,6 @@ To check the node level consistency:
     Read Consistency: DC_QUORUM
     Write Consistency: DC_QUORUM
 
-## Difference between DC_SAFE_QUORUM vs DC_QUORUM
+## DC_SAFE_QUORUM vs DC_QUORUM
 
 The difference between the two really comes in picture when the query succeeded on quorum nodes but the responses were not the same. If you are very sensitive to reads and writes getting propagated well, use DC_SAFE_QUORUM option. DC_QUORUM gives looser guarantees on quorum in case data mismatch. DC_SAFE_QUORUM will give you error on which you can retry or attempt to repair the data yourself. (straight forward for basic key value). But they both are sensitive to errors.
