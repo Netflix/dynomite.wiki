@@ -4,6 +4,7 @@
   * [[Replication]] 
   * [[Consistency]]
   * [[Membership protocols]]
+  * [[Warm up]]
 * [[Performance]]
   * [[Basic benchmarking]]
   * [[Dynomite with Redis on AWS - Benchmarks]]
