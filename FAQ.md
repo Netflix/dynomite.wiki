@@ -3,7 +3,6 @@
 A Dynomite cluster consists of a group of data centers and each data center has a number of racks.
 Each rack consists of a number of nodes.  Note that different racks can have different numbers of nodes.  Similarly, different data centers can have different numbers of racks.
 
-
 ### What is a replication factor? 
 In a Dynomite cluster, each rack contains a complete set of data. Replication factor is the number of complete data copies in a data center.  In other words, it is the number of racks in a data center.
 
@@ -34,18 +33,18 @@ There is an admin port that you can access with HTTP protocol to pull out statis
 
     curl 'http://localhost:22222/info'
 
-###Is this a fork from twemproxy?
+## #Is this a fork from twemproxy?
 
- Yes, it is. When we started we realized that a bunch of work already there in twemproxy to get us progress quickly.  However, since our design is so different from twemproxy's design, we eventually had to do what is best for our project while still retaining all twemproxy's commit histories, its copyright notices and also other open sources' copyright notices that twemproxy uses, e.g. the FreeBSD code from University of Berkeley.
+Yes, it is. When we started we realized that a bunch of work already there in twemproxy to get us progress quickly.  However, since our design is so different from twemproxy's design, we eventually had to do what is best for our project while still retaining all twemproxy's commit histories, its copyright notices and also other open sources' copyright notices that twemproxy uses, e.g. the FreeBSD code from the University of Berkeley.
 
 
-###Why is it written in C?
- We were evaluating the pros and cons between a JVM language (Java/Scala), Go, or C/C++.  A JVM language will force us to worry about GC and we don't have a deterministic control over it.  Go seems to be a new and interesting language. However, at the time we explored it, it still had long GC issues in some cases and plus, not many detailed documents available on the internet to give us the confidence.  C/C++ give us a total control we can get the best possible performance to avoid the bottleneck issue in our layer.  We finally settled on C as we don't need many features from C++ and if we do, converting a C project to a C++ project should be straight forward.
+### Why is it written in C?
+ We were evaluating the pros and cons between a JVM language (Java/Scala), Go, or C/C++.  A JVM language will force us to worry about GC and we don't have a deterministic control over it.  Go seems to be a new and interesting language. However, at the time we explored it, it still had long GC issues in some cases and plus, not many detailed documents available on the internet to give us the confidence.  C/C++ give us a total control we can get the best possible performance to avoid the bottleneck issue in our layer.  We finally settled on C as we don't need many features from C++ and if we do, converting a C project to a C++ project should be straightforward.
 
-###Is there a sidecar to manage a Dynomite cluster (e.g. like Priam for Cassandra)?
+### Is there a sidecar to manage a Dynomite cluster (e.g. like Priam for Cassandra)?
 Yes, we have open sourced [Dynomite-manager](https://github.com/netflix/dynomite-manager). Dynomite-manager provides discovery and healthcheck, Dynomite/Redis cold bootstrap (warm up), monitoring and insight integration, multi-region Dynomite deployment via public IP, automated security group updates, object storage backups (AWS S3).
 
-###What client can we use to connect to Dynomite?
+### What client can we use to connect to Dynomite?
 If you are using a JVM language, we have our Java client, Dyno, for you.
 It has many advanced features and you can read more about it at http://github.com/Netflix/dyno.
 Otherwise, you can use just any other Memcached or Redis client out there to connect but of course, you will not have those advanced features Dyno provide such as failover strategy, retries strategy, etc.
