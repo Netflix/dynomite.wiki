@@ -1,34 +1,35 @@
-###What is the relationship between a rack and a data center?
+### What is the relationship between a rack and a data center?
+
 A Dynomite cluster consists of a group of data centers and each data center has a number of racks.
 Each rack consists of a number of nodes.  Note that different racks can have different numbers of nodes.  Similarly, different data centers can have different numbers of racks.
 
 
-###What is a replication factor? 
+### What is a replication factor? 
 In a Dynomite cluster, each rack contains a complete set of data. Replication factor is the number of complete data copies in a data center.  In other words, it is the number of racks in a data center.
 
-###What are the currently supported datastore servers?
+### What are the currently supported datastore servers?
 Redis and Memcached, as well as other datastores through a protocol translation. We are currently experimenting with RocksDB, ForestDB and LMDB.
 
-###Why not just use Cassandra?
+### Why not just use Cassandra?
 Cassandra is written in Java and at runtime, GC trigger can result in unexpected latencies in some cases.  Cassandra is fast for writing but in very high frequency writes, Cassandra node will get blown up very soon as the compaction can't catch up. Also during a compaction is running on a Cassandra node, read latency is also affected due to the extra CPU and disk loads. 
 
 Furthermore, to achieve the same throughputs, and latencies as Dynomite, using Cassandra, you probably need to spend 15X-20X of the cost of a Dynomite cluster. 
 
 If you need more consistency, Cassandra at this point provides a better solution. However, Dynomite is going to provide different levels of consistencies very soon.  Stay tuned.
 
-###Why not use McRouter? 
+### Why not use McRouter? 
 Do you employ a Read-Modify-Write pattern? Do you love Redis and its API (set, list, hash)?  Do you want to simplify your cluster management leveraging a peer-to-peer system? Do you want to avoid an extra network hop that McRouter introduces? If you answered yes to these questions, then Dynomite is for you.
 
-###Why not use Redis cluster? 
+### Why not use Redis cluster? 
 Dynomite is a peer-to-peer system.  Redis cluster is multi master/slave system.  You should choose whichever system works best for you.
 
-###Why not use Twemproxy?
+### Why not use Twemproxy?
 Twemproxy, as the name recalls, is just a proxy to route Memcached or Redis requests in a consistent hashing mechanism to a pool of Memcached or Redis servers. In a way, it is similar to McRouter but without any replications. You can consider Dynomite as a superset of Twemproxy's features. Indeed, Dynomite was originally a fork of Twemproxy before we went off to our own path.   
 
-###What do we need to install before building Dynomite?
+### What do we need to install before building Dynomite?
 You need to install libevent, autoconf, libtool, and either Memcached or Redis
 
-###How can we monitor a Dynomite process?
+### How can we monitor a Dynomite process?
 There is an admin port that you can access with HTTP protocol to pull out statistical information from a running Dynomite process. 
 
     curl 'http://localhost:22222/info'
