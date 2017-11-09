@@ -33,7 +33,7 @@ There is an admin port that you can access with HTTP protocol to pull out statis
 
     curl 'http://localhost:22222/info'
 
-## #Is this a fork from twemproxy?
+### Is this a fork from twemproxy?
 
 Yes, it is. When we started we realized that a bunch of work already there in twemproxy to get us progress quickly.  However, since our design is so different from twemproxy's design, we eventually had to do what is best for our project while still retaining all twemproxy's commit histories, its copyright notices and also other open sources' copyright notices that twemproxy uses, e.g. the FreeBSD code from the University of Berkeley.
 
