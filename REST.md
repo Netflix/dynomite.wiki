@@ -3,7 +3,6 @@ Dynomite provides some functionalities through REST calls in the admin port `$ c
 * `info`
 * `help`
 * `ping`: performs a Redis inline ping to test Dynomite and storage
-* `describe`
 * `loglevelup`: increase the log level. More info in [Debugging](https://github.com/Netflix/dynomite/wiki/Debugging)
 * `logleveldown`: decrease the log level. More info in [Debugging](https://github.com/Netflix/dynomite/wiki/Debugging)
 * `historeset`
