@@ -14,6 +14,7 @@
   * [[Debugging]]
   * [[REST]]
   * [[Dynomite Ecosystem]]
+  * [[Redis Commands]]
 * [[How to contribute]]
 * [[Videos and Presentations]]
 * [[FAQ]]   
