@@ -1,0 +1,1 @@
+The list of commands that Dynomite supports (or does not support) can be found in the [Redis.md](https://github.com/Netflix/dynomite/blob/dev/notes/redis.md).
