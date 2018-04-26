@@ -14,7 +14,7 @@ Cassandra is written in Java and at runtime, GC trigger can result in unexpected
 
 Furthermore, to achieve the same throughputs, and latencies as Dynomite, using Cassandra, you probably need to spend 15X-20X of the cost of a Dynomite cluster. 
 
-If you need more consistency, Cassandra at this point provides a better solution. However, Dynomite is going to provide different levels of consistencies very soon.  Stay tuned.
+Cassandra and Dynomite provide multiple levels of consistency. 
 
 ### Why not use McRouter? 
 Do you employ a Read-Modify-Write pattern? Do you love Redis and its API (set, list, hash)?  Do you want to simplify your cluster management leveraging a peer-to-peer system? Do you want to avoid an extra network hop that McRouter introduces? If you answered yes to these questions, then Dynomite is for you.
