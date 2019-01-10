@@ -15,7 +15,6 @@
   * [[REST]]
   * [[Dynomite Ecosystem]]
   * [[Redis Commands]]
-  * [[Redis Lua scripts support]]
 * [[How to contribute]]
 * [[Videos and Presentations]]
 * [[FAQ]]   
