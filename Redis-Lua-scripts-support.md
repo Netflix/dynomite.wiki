@@ -13,4 +13,4 @@ EVALSHA <SHA-1> 1 dummy-key .   // Even though the script does not access a key,
 
     _Note about SCRIPT LOAD implementation: Since a script doesn't hash to a specific token in the token ring, the script is stored in ALL nodes in the cluster. This does not have any user visible impact since the same script hashes to the same SHA-1 value across nodes._
 
-* Support for SCRIPT KILL, SCRIPT EXISTS, SCRIPT FLUSH is coming soon.
+* Support for SCRIPT KILL, SCRIPT EXISTS, SCRIPT FLUSH is present. Note that SCRIPT FLUSH and SCRIPT KILL will be carried out on _ALL_ Dynomite nodes. This could have some implication on multi-tenant clusters where different users are running different scripts. One user may clear the cache of scripts or kill a script setup by another user.
